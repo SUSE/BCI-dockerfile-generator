@@ -160,6 +160,13 @@ class OsVersion(enum.Enum):
         )
 
     @property
+    def major_version(self) -> str:
+        if self.is_sle15:
+            return "15"
+        assert self.is_sl16
+        return str(self.value).split(".")[0]
+
+    @property
     def is_tumbleweed(self) -> bool:
         return self.value == OsVersion.TUMBLEWEED.value
 
@@ -283,6 +290,11 @@ CAN_BE_LATEST_OS_VERSION: list[OsVersion] = [
 CAN_BE_LATEST_SLFO_OS_VERSION: list[OsVersion] = [
     OsVersion.SL16_1,
     OsVersion.TUMBLEWEED,
+]
+
+CAN_BE_LATEST_IN_MAJOR_OS_VERSION: list[OsVersion] = [
+    OsVersion.SP7,
+    OsVersion.SL16_1,
 ]
 
 CAN_BE_SAC_VERSION: list[OsVersion] = [

@@ -23,6 +23,7 @@ from bci_build.container_attributes import ReleaseStage
 from bci_build.container_attributes import SupportLevel
 from bci_build.containercrate import ContainerCrate
 from bci_build.os_version import ALL_OS_LTSS_VERSIONS
+from bci_build.os_version import CAN_BE_LATEST_IN_MAJOR_OS_VERSION
 from bci_build.os_version import RELEASED_OS_VERSIONS
 from bci_build.os_version import OsVersion
 from bci_build.registry import ApplicationCollectionRegistry
@@ -1453,6 +1454,10 @@ class OsContainer(BaseContainerImage):
             else:
                 tags.append(f"{self.registry_prefix}/bci-{name}:%OS_VERSION_ID_SP%")
 
+            if self.os_version in CAN_BE_LATEST_IN_MAJOR_OS_VERSION:
+                tags.append(
+                    f"{self.registry_prefix}/bci-{name}:{self.os_version.major_version}"
+                )
             if self.is_latest:
                 tags.append(f"{self.registry_prefix}/bci-{name}:latest")
         return tags
