@@ -45,9 +45,12 @@ THREE_EIGHT_NINE_DS_CONTAINERS = [
         cmd=["/usr/lib/dirsrv/dscontainer", "-r"],
         version="%%389ds_version%%",
         tag_version=format_version(
-            three_eight_nine := get_pkg_version("389-ds", os_version),
+            three_eight_nine_version := get_pkg_version("389-ds", os_version),
             ParseVersion.MINOR,
         ),
+        additional_versions=[
+            format_version(three_eight_nine_version, ParseVersion.MAJOR)
+        ],
         extra_files=_389DS_FILES,
         replacements_via_service=[
             Replacement(
@@ -59,7 +62,7 @@ THREE_EIGHT_NINE_DS_CONTAINERS = [
         exposes_ports=[TCP(3389), TCP(3636)],
         volumes=["/data"],
         build_stage_custom_end=generate_package_version_check(
-            "389-ds", three_eight_nine, use_target=True
+            "389-ds", three_eight_nine_version, use_target=True
         ),
         custom_end=(
             (SET_BLKID_SCAN if os_version.is_sle15 else "")
