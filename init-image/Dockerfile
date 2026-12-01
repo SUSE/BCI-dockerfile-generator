@@ -17,6 +17,7 @@
 
 #!BuildTag: bci/bci-init:%OS_VERSION_ID_SP%-%RELEASE%
 #!BuildTag: bci/bci-init:%OS_VERSION_ID_SP%
+#!BuildTag: bci/bci-init:16
 #!BuildTag: bci/bci-init:latest
 #!BuildName: bci-bci-init
 #!BuildVersion: 16.1.0
