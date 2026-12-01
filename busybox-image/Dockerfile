@@ -17,6 +17,7 @@
 
 #!BuildTag: bci/bci-busybox:%OS_VERSION_ID_SP%-%RELEASE%
 #!BuildTag: bci/bci-busybox:%OS_VERSION_ID_SP%
+#!BuildTag: bci/bci-busybox:15
 #!BuildName: bci-bci-busybox-%OS_VERSION_ID_SP%
 #!BuildVersion: 15.7.0
 FROM scratch AS target
