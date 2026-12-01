@@ -634,6 +634,36 @@ def test_os_build_recipe_templates(kiwi_xml: str, image: OsContainer) -> None:
 
 
 @pytest.mark.parametrize(
+    "os_version,major_version_tag",
+    [
+        (OsVersion.SP7, "15"),
+        (OsVersion.SL16_0, None),
+        (OsVersion.SL16_1, "16"),
+        (OsVersion.SL16_2, None),
+        (OsVersion.TUMBLEWEED, None),
+    ],
+)
+def test_os_container_major_version_tag(
+    os_version: OsVersion, major_version_tag: str | None
+) -> None:
+    image = OsContainer(
+        name="test",
+        os_version=os_version,
+        support_level=SupportLevel.L3,
+        package_name="test-image",
+        pretty_name="Test",
+        from_image=None,
+        build_recipe_type=BuildType.KIWI,
+        package_list=["bash"],
+    )
+    tags = [tag.rsplit(":", 1)[1] for tag in image.build_tags]
+    if major_version_tag:
+        assert major_version_tag in tags
+    else:
+        assert not any(tag.isdigit() for tag in tags)
+
+
+@pytest.mark.parametrize(
     "dockerfile,image",
     [
         (
