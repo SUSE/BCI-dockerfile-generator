@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec  1 22:26:28 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- configurable healthcheck extra file
+
+-------------------------------------------------------------------
 Wed Nov 11 11:34:06 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - update healthcheck.sh from upstream git
