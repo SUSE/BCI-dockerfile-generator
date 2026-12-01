@@ -1,8 +1,10 @@
-#!/bin/bash -e
+#!/bin/bash
 # SPDX-License-Identifier: MIT
 # Copyright 2022-2024 SUSE LLC
 #
 # Note: when fetching external files, make sure to include their license declarations!
+#
+set -ex
 
 mkdir -p src/bci_build/package/{postgres,nginx,grafana,mariadb,postfix/entrypoint/ldap}
 
@@ -28,6 +30,10 @@ rm -f src/bci_build/package/mariadb/*/entrypoint.sh src/bci_build/package/mariad
 for v in $(jq -r '.mariadb | .latest | .[]' src/bci_build/package/package_versions.json | cut -d. -f1-2 | sort -u); do
     mkdir -p "src/bci_build/package/mariadb/$v"
     upstream_version=$v
+    test "$v" = "13.0" && { echo "upstream already dropped 13.0 while we stil have it in openSUSE Tumbleweed";
+        git restore src/bci_build/package/mariadb/$v/entrypoint.sh src/bci_build/package/mariadb/$v/healthcheck.sh
+        continue;
+    }
     curl -sf -o "src/bci_build/package/mariadb/$v/LICENSE" "https://raw.githubusercontent.com/MariaDB/mariadb-docker/master/LICENSE"
     curl -sf -o "src/bci_build/package/mariadb/$v/entrypoint.sh" "https://raw.githubusercontent.com/MariaDB/mariadb-docker/master/$upstream_version/docker-entrypoint.sh"
     curl -sf -o "src/bci_build/package/mariadb/$v/healthcheck.sh" "https://raw.githubusercontent.com/MariaDB/mariadb-docker/master/$upstream_version/healthcheck.sh"
