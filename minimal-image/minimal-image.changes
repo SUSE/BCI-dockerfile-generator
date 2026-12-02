@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:05:14 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- embed the BCI eula
+
+-------------------------------------------------------------------
 Tue Dec  1 18:00:50 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - add major version as tag
