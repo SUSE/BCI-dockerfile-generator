@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec  2 10:06:04 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- embed the SLES eula until release
+
+-------------------------------------------------------------------
 Mon Nov 16 20:59:04 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - switch to beta suffix in the version
