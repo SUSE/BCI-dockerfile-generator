@@ -98,6 +98,8 @@ COPY third-party.repo /etc/zypp/repos.d/packages-microsoft-com-prod.repo
 
 RUN rm -rf /tmp/*
 
+
+
 # cleanup logs and temporary files
 RUN set -euo pipefail; zypper -n clean -a; \
     rm -rf {/target,}/var/log/{alternatives.log,lastlog,suseconnect.log,tallylog,zypper.log,zypp/history,YaST2}; \
