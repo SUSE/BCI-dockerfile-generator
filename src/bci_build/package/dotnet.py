@@ -13,10 +13,13 @@ from version_utils import rpm
 
 from bci_build.container_attributes import Arch
 from bci_build.container_attributes import SupportLevel
+from bci_build.containercrate import ContainerCrate
 from bci_build.os_version import CAN_BE_LATEST_SLFO_OS_VERSION
 from bci_build.os_version import OsVersion
+from bci_build.package import DOCKERFILE_RUN
 from bci_build.package import DevelopmentContainer
 from bci_build.package import generate_disk_size_constraints
+from bci_build.package.helpers import generate_from_image_tag
 from bci_build.package.thirdparty import ThirdPartyPackage
 from bci_build.package.thirdparty import ThirdPartyRepo
 from bci_build.package.thirdparty import ThirdPartyRepoMixin
@@ -93,6 +96,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
+BUILD_STAGE_CUSTOM_END_TEMPLATE = Template("""
+{% if not image.is_sdk and image.use_nonprivileged_user -%}
+{{ DOCKERFILE_RUN }} useradd --uid=1654 -U -d /app -G '' -ms /bin/bash app
+{% if image.from_target_image -%}
+{{ DOCKERFILE_RUN }} mkdir -p /target/app && chown 1654:1654 /target/app
+{{ DOCKERFILE_RUN }} cp -pf /etc/{passwd,group,shadow} /target/etc/
+{%- endif %}
+{%- endif %}
+""")
+
 CUSTOM_END_TEMPLATE = Template("""
 {%- if image.is_sdk -%}
 COPY dotnet-host.check /etc/zypp/systemCheck.d/dotnet-host.check
@@ -104,7 +117,6 @@ ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
 {% if not image.is_sdk and image.use_nonprivileged_user -%}
 ENV APP_UID=1654 ASPNETCORE_HTTP_PORTS=8080 DOTNET_RUNNING_IN_CONTAINER=true
 ENV DOTNET_VERSION={{ image.version }}
-RUN useradd --uid=$APP_UID -U -d /app -G '' -ms /bin/bash app
 WORKDIR /app
 EXPOSE 8080
 {%- endif %}
@@ -278,6 +290,10 @@ class DotNetBCI(ThirdPartyRepoMixin, DevelopmentContainer):
 
         super().prepare_template()
 
+        self.build_stage_custom_end += "\n" + BUILD_STAGE_CUSTOM_END_TEMPLATE.render(
+            DOCKERFILE_RUN=DOCKERFILE_RUN, image=self
+        )
+
 
 _DOTNET_EXCLUSIVE_ARCH = [Arch.AARCH64, Arch.X86_64]
 
@@ -305,6 +321,8 @@ DOTNET_CONTAINERS: list[DotNetBCI] = []
 for dotnet_version, os_version in (*product(_DOTNET_VERSIONS, (OsVersion.SL16_1,)),):
     if dotnet_version not in _DOTNET_VERSIONS:
         raise ValueError(f"Version {dotnet_version} not in _DOTNET_VERSIONS")
+
+    flavors = ("base",) if os_version.is_sle15 else ("base", "micro")
 
     package_list = sorted(
         [*os_version.release_package_names, "libopenssl3", "libicu"]
@@ -349,61 +367,98 @@ for dotnet_version, os_version in (*product(_DOTNET_VERSIONS, (OsVersion.SL16_1,
         )
     )
 
-    DOTNET_CONTAINERS.append(
-        DotNetBCI(
-            os_version=os_version,
-            tag_version=dotnet_version,
-            name="dotnet-runtime",
-            is_sdk=False,
-            pretty_name=f".NET Runtime {dotnet_version}",
-            is_latest=_is_latest_dotnet(dotnet_version, os_version),
-            package_name=f"dotnet-runtime-{dotnet_version}",
-            exclusive_arch=_DOTNET_EXCLUSIVE_ARCH,
-            additional_versions=(
-                [f"{dotnet_version}-{os_version.dist_id}"] if os_version.dist_id else []
-            ),
-            package_list=package_list,
-            third_party_repos=MS_REPOS[os_version],
-            third_party_package_list=[
-                "dotnet-host",
-            ]
-            + [
-                f"{pkg}-{dotnet_version}"
-                for pkg in (
-                    "dotnet-hostfxr",
-                    "dotnet-runtime-deps",
-                    "dotnet-runtime",
-                )
-            ],
+    for flavor in flavors:
+        DOTNET_CONTAINERS.append(
+            DotNetBCI(
+                os_version=os_version,
+                tag_version=dotnet_version,
+                name="dotnet-runtime",
+                is_sdk=False,
+                build_flavor=None if os_version.is_sle15 else flavor,
+                pretty_name=(
+                    f".NET Runtime {dotnet_version} Micro"
+                    if flavor == "micro"
+                    else f".NET Runtime {dotnet_version}"
+                ),
+                is_latest=(
+                    _is_latest_dotnet(dotnet_version, os_version) and flavor != "micro"
+                ),
+                from_target_image=(
+                    None
+                    if os_version.is_sle15
+                    else generate_from_image_tag(
+                        os_version, "bci-micro" if flavor == "micro" else "bci-base"
+                    )
+                ),
+                package_name=f"dotnet-runtime-{dotnet_version}",
+                exclusive_arch=_DOTNET_EXCLUSIVE_ARCH,
+                additional_versions=(
+                    [f"{dotnet_version}-{os_version.dist_id}"]
+                    if os_version.dist_id
+                    else []
+                ),
+                package_list=package_list,
+                third_party_package_install_in_target=not os_version.is_sle15,
+                third_party_repos=MS_REPOS[os_version],
+                third_party_package_list=[
+                    "dotnet-host",
+                ]
+                + [
+                    f"{pkg}-{dotnet_version}"
+                    for pkg in (
+                        "dotnet-hostfxr",
+                        "dotnet-runtime-deps",
+                        "dotnet-runtime",
+                    )
+                ],
+            )
         )
-    )
 
-    DOTNET_CONTAINERS.append(
-        DotNetBCI(
-            tag_version=dotnet_version,
-            os_version=os_version,
-            name="dotnet-aspnet",
-            is_sdk=False,
-            pretty_name=f"ASP.NET Core Runtime {dotnet_version}",
-            is_latest=_is_latest_dotnet(dotnet_version, os_version),
-            package_name=f"aspnet-runtime-{dotnet_version}",
-            additional_versions=(
-                [f"{dotnet_version}-{os_version.dist_id}"] if os_version.dist_id else []
-            ),
-            exclusive_arch=_DOTNET_EXCLUSIVE_ARCH,
-            package_list=package_list,
-            third_party_repos=MS_REPOS[os_version],
-            third_party_package_list=[
-                "dotnet-host",
-            ]
-            + [
-                f"{pkg}-{dotnet_version}"
-                for pkg in (
-                    "dotnet-hostfxr",
-                    "dotnet-runtime-deps",
-                    "dotnet-runtime",
-                    "aspnetcore-runtime",
-                )
-            ],
+        DOTNET_CONTAINERS.append(
+            DotNetBCI(
+                tag_version=dotnet_version,
+                os_version=os_version,
+                name="dotnet-aspnet",
+                is_sdk=False,
+                build_flavor=None if os_version.is_sle15 else flavor,
+                pretty_name=(
+                    f"ASP.NET Core Runtime {dotnet_version} Micro"
+                    if flavor == "micro"
+                    else f"ASP.NET Core Runtime {dotnet_version}"
+                ),
+                is_latest=(
+                    _is_latest_dotnet(dotnet_version, os_version) and flavor != "micro"
+                ),
+                from_target_image=(
+                    None
+                    if os_version.is_sle15
+                    else generate_from_image_tag(
+                        os_version, "bci-micro" if flavor == "micro" else "bci-base"
+                    )
+                ),
+                package_name=f"aspnet-runtime-{dotnet_version}",
+                additional_versions=(
+                    [f"{dotnet_version}-{os_version.dist_id}"]
+                    if os_version.dist_id
+                    else []
+                ),
+                exclusive_arch=_DOTNET_EXCLUSIVE_ARCH,
+                package_list=package_list,
+                third_party_package_install_in_target=not os_version.is_sle15,
+                third_party_repos=MS_REPOS[os_version],
+                third_party_package_list=[
+                    "dotnet-host",
+                ]
+                + [
+                    f"{pkg}-{dotnet_version}"
+                    for pkg in (
+                        "dotnet-hostfxr",
+                        "dotnet-runtime-deps",
+                        "dotnet-runtime",
+                        "aspnetcore-runtime",
+                    )
+                ],
+            )
         )
-    )
+
+DOTNET_CRATE = ContainerCrate(DOTNET_CONTAINERS)
