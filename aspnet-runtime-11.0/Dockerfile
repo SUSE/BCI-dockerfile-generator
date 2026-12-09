@@ -15,8 +15,8 @@
 
 #!UseOBSRepositories
 #!ExclusiveArch: aarch64 x86_64
-#!BuildTag: bci/dotnet-aspnet:11.0.0-%RELEASE%
-#!BuildTag: bci/dotnet-aspnet:11.0.0
+#!BuildTag: bci/dotnet-aspnet:11.0.1-%RELEASE%
+#!BuildTag: bci/dotnet-aspnet:11.0.1
 #!BuildTag: bci/dotnet-aspnet:11.0
 #!BuildTag: bci/dotnet-aspnet:latest
 #!BuildName: bci-dotnet-aspnet-11.0
@@ -26,26 +26,26 @@ FROM registry.suse.com/bci/bci-base:16.1
 RUN set -euo pipefail; \
     zypper -n install --no-recommends SLES-release krb5 libicu libopenssl3 patterns-base-fips
 RUN mkdir -p /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.0-1.aarch64.rpm sha256:42fabd88fb1bd1a749fa54bf3c46299764a369ead8a0e44bd8ee6919d5ec1a29
-COPY dotnet-host-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.0-1.x86_64.rpm sha256:06ee37142e3c49e891ea5651ab62890986611ed5470a8083166daf0135ab5e12
-COPY dotnet-host-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.0-1.aarch64.rpm sha256:ceed66b30fdcbacedb995c469754658781582b2333905ab9a5177cbb686d999c
-COPY dotnet-hostfxr-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.0-1.x86_64.rpm sha256:f95733bf6bed92ab654e43e88a42f0a184456733c9b473429989085843e780d6
-COPY dotnet-hostfxr-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.0-1.aarch64.rpm sha256:5a929872cdb0337e2936fb792f881f766b003ef284d0c2b0b953b7652f0e4e76
-COPY dotnet-runtime-deps-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.0-1.x86_64.rpm sha256:e545dbea3790e9594c7a3cf7014117bd857d65958bc8493bd23782478ed7a1c6
-COPY dotnet-runtime-deps-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.0-1.aarch64.rpm sha256:3c543038f216f89f4de9023510239ed3b0012d47bcfa287d68fd6a88afec4ad8
-COPY dotnet-runtime-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.0-1.x86_64.rpm sha256:2310ad7a0f3d92af00f3075c5ac39fbafe2d42ba4ea5e5672aedbf892dec0dea
-COPY dotnet-runtime-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.0-1.aarch64.rpm sha256:7fcb4cfb8ce3a7080940d9e2cb074aa19d69484c239f6317561ac583bb166e72
-COPY aspnetcore-runtime-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.0-1.x86_64.rpm sha256:df37add07062ccc92873d9d50cc2f33ac5144b3165b0cc9d08c092621e1149b1
-COPY aspnetcore-runtime-11.0-11.0.0-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.1-1.aarch64.rpm sha256:e42e55e9873045653c08d2d066b7ad1f16b2eaf5f07e531f17f30a833bde4776
+COPY dotnet-host-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.1-1.x86_64.rpm sha256:73632029233b9c080aa6f22d34a40c78e7cae6a885e5e7c3b4409cf63eec4390
+COPY dotnet-host-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.1-1.aarch64.rpm sha256:45e03c2f83446a060f1921f4ef3027818fcce92b55563d4ec8bcb35436ca9b85
+COPY dotnet-hostfxr-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.1-1.x86_64.rpm sha256:225c68225086d4c3ecd9d52c528eedbe79d89141aaac1227fcadb7712aae2639
+COPY dotnet-hostfxr-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.1-1.aarch64.rpm sha256:cd31d2b8b91932196d96cbaa9473299b54d73dc292091f191792e87d27cca626
+COPY dotnet-runtime-deps-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.1-1.x86_64.rpm sha256:24cf06b79eb52ed1c7d60b397de03584cb0ea8fbc394acbab85229a2be06df85
+COPY dotnet-runtime-deps-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.1-1.aarch64.rpm sha256:e76660f5008089335361f175bacf9c892312b348be11f6884f1761d51e2b4b84
+COPY dotnet-runtime-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.1-1.x86_64.rpm sha256:d270917bd374c5e8d855b8853aab1c7815053582b9e6cad1528bae2a9d07d881
+COPY dotnet-runtime-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.1-1.aarch64.rpm sha256:c5a6443f4454760a1089e8214721d9b42710e6023beb45c63a8879047858ac49
+COPY aspnetcore-runtime-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.1-1.x86_64.rpm sha256:839e5e69440f5da706dc0615a5b7a9ce341708492641dc1a32b4c6cc35dc0049
+COPY aspnetcore-runtime-11.0-11.0.1-1.x86_64.rpm /tmp/
 
 COPY third-party.gpg.key /tmp/microsoft.asc
 RUN rpm --import /tmp/microsoft.asc
@@ -53,19 +53,19 @@ RUN rpm --import /tmp/microsoft.asc
 
 RUN if [ "$(uname -m)" = "aarch64" ]; then \
         zypper -n install \
-            /tmp/dotnet-host-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-hostfxr-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-runtime-deps-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-runtime-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/aspnetcore-runtime-11.0-11.0.0-1.aarch64.rpm; \
+            /tmp/dotnet-host-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-hostfxr-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-runtime-deps-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-runtime-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/aspnetcore-runtime-11.0-11.0.1-1.aarch64.rpm; \
     fi
 RUN if [ "$(uname -m)" = "x86_64" ]; then \
         zypper -n install \
-            /tmp/dotnet-host-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-hostfxr-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-runtime-deps-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-runtime-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/aspnetcore-runtime-11.0-11.0.0-1.x86_64.rpm; \
+            /tmp/dotnet-host-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-hostfxr-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-runtime-deps-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-runtime-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/aspnetcore-runtime-11.0-11.0.1-1.x86_64.rpm; \
     fi
 
 COPY third-party.repo /etc/zypp/repos.d/packages-microsoft-com-prod.repo
@@ -90,13 +90,13 @@ RUN set -euo pipefail; sed -i 's/^\([^:]*:[^:]*:\)[^:]*\(:.*\)$/\1\2/' /etc/shad
 LABEL org.opencontainers.image.authors="https://github.com/SUSE/bci/discussions"
 LABEL org.opencontainers.image.title="ASP.NET Core Runtime 11.0 for SUSE Linux Enterprise Server 16.1"
 LABEL org.opencontainers.image.description="The ASP.NET Core Runtime 11.0 based on the SUSE Linux Base Container Image. The .NET packages contained in this image come from a 3rd-party repository https://packages.microsoft.com/. You can find the respective source code in https://github.com/dotnet. SUSE does not provide any support or warranties."
-LABEL org.opencontainers.image.version="11.0.0"
+LABEL org.opencontainers.image.version="11.0.1"
 LABEL org.opencontainers.image.url="https://www.suse.com/products/base-container-images/"
 LABEL org.opencontainers.image.created="%BUILDTIME%"
 LABEL org.opencontainers.image.vendor="SUSE LLC"
 LABEL org.opencontainers.image.source="%SOURCEURL%"
-LABEL org.opencontainers.image.ref.name="11.0.0-%RELEASE%"
-LABEL org.opensuse.reference="registry.suse.com/bci/dotnet-aspnet:11.0.0-%RELEASE%"
+LABEL org.opencontainers.image.ref.name="11.0.1-%RELEASE%"
+LABEL org.opensuse.reference="registry.suse.com/bci/dotnet-aspnet:11.0.1-%RELEASE%"
 LABEL org.openbuildservice.disturl="%DISTURL%"
 LABEL com.suse.supportlevel="l2"
 LABEL com.suse.supportlevel.until="2027-11-10"
@@ -110,7 +110,7 @@ LABEL io.artifacthub.package.readme-url="%SOURCEURL_WITH(README.md)%"
 
 
 ENV APP_UID=1654 ASPNETCORE_HTTP_PORTS=8080 DOTNET_RUNNING_IN_CONTAINER=true
-ENV DOTNET_VERSION=11.0.0
+ENV DOTNET_VERSION=11.0.1
 RUN useradd --uid=$APP_UID -U -d /app -G '' -ms /bin/bash app
 WORKDIR /app
 EXPOSE 8080
