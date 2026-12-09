@@ -15,8 +15,8 @@
 
 #!UseOBSRepositories
 #!ExclusiveArch: aarch64 x86_64
-#!BuildTag: bci/dotnet-runtime:10.0.15-%RELEASE%
-#!BuildTag: bci/dotnet-runtime:10.0.15
+#!BuildTag: bci/dotnet-runtime:10.0.16-%RELEASE%
+#!BuildTag: bci/dotnet-runtime:10.0.16
 #!BuildTag: bci/dotnet-runtime:10.0
 #!BuildName: bci-dotnet-runtime-10.0
 #!BuildVersion: 16.1.10.0
@@ -25,22 +25,22 @@ FROM registry.suse.com/bci/bci-base:16.1
 RUN set -euo pipefail; \
     zypper -n install --no-recommends SLES-release krb5 libicu libopenssl3 patterns-base-fips
 RUN mkdir -p /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-10.0.15-1.aarch64.rpm sha256:cc1d87a31e90e74aa0360e98fea37556dc4c0278b1c789f6cc2ec89e08096319
-COPY dotnet-host-10.0.15-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-10.0.15-1.x86_64.rpm sha256:91027ef8ba35f4325a7b9f1271919b057edb6f048dc2f5589eb1b74dc54af392
-COPY dotnet-host-10.0.15-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-10.0-10.0.15-1.aarch64.rpm sha256:98d661928790fae89909d2604f6a0021e36b83be3e48d71fe4332d9c6d0a160a
-COPY dotnet-hostfxr-10.0-10.0.15-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-10.0-10.0.15-1.x86_64.rpm sha256:ee88d2bea562e64c2738cab2f59f49e70984d5c68142d55d28a733c6c112c082
-COPY dotnet-hostfxr-10.0-10.0.15-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-10.0-10.0.15-1.aarch64.rpm sha256:9041218a2a36993d3a2428e4d4159021e27d0b3202cc65678e91051ee07daec0
-COPY dotnet-runtime-deps-10.0-10.0.15-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-10.0-10.0.15-1.x86_64.rpm sha256:f522dd51b49727160abfae6ff07a51d9f43050df9db31d932b40ea649c821a29
-COPY dotnet-runtime-deps-10.0-10.0.15-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-10.0-10.0.15-1.aarch64.rpm sha256:eca7dc4f73093a6bc525d0bfea4ab087504d93555693597877e17cc40d019272
-COPY dotnet-runtime-10.0-10.0.15-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-10.0-10.0.15-1.x86_64.rpm sha256:cb62c251c5ea59cde556cc878dc45110b353cdafb99b53068a3a9466b406582a
-COPY dotnet-runtime-10.0-10.0.15-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-10.0.16-1.aarch64.rpm sha256:1cbad0c8dbb77cc0db53d55451fcb282312575e0d303b55dd136a9e420d4b859
+COPY dotnet-host-10.0.16-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-10.0.16-1.x86_64.rpm sha256:c6e712106081af432059b7da8d5744a200bda79a941e47cf65c64c72adf8b9f5
+COPY dotnet-host-10.0.16-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-10.0-10.0.16-1.aarch64.rpm sha256:7db13d5a6014a553c27bb930655f50a01e290a823a41731299d7bb9ac4629b7e
+COPY dotnet-hostfxr-10.0-10.0.16-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-10.0-10.0.16-1.x86_64.rpm sha256:9f0c93e798b7e55d6c411bfef60fa7a249957126953f54556314fd99546622b5
+COPY dotnet-hostfxr-10.0-10.0.16-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-10.0-10.0.16-1.aarch64.rpm sha256:640ab938900fea4e63f570f0bb92a2352bc57dfbd29b592f6286e17654a6a257
+COPY dotnet-runtime-deps-10.0-10.0.16-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-10.0-10.0.16-1.x86_64.rpm sha256:e361067201687f38063bc20b8c0ff3780971f9afdbdeb58b32c6c30245cac22c
+COPY dotnet-runtime-deps-10.0-10.0.16-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-10.0-10.0.16-1.aarch64.rpm sha256:4825df636339ad640156a40cd746a6b75d0f545d0956aafd5ca86491c4e6908d
+COPY dotnet-runtime-10.0-10.0.16-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-10.0-10.0.16-1.x86_64.rpm sha256:376d3d8879d8e6e11add38b891d72ca73f408f2205eb21a711b8d4714d53cb0e
+COPY dotnet-runtime-10.0-10.0.16-1.x86_64.rpm /tmp/
 
 COPY third-party.gpg.key /tmp/microsoft.asc
 RUN rpm --import /tmp/microsoft.asc
@@ -48,17 +48,17 @@ RUN rpm --import /tmp/microsoft.asc
 
 RUN if [ "$(uname -m)" = "aarch64" ]; then \
         zypper -n install \
-            /tmp/dotnet-host-10.0.15-1.aarch64.rpm \
-            /tmp/dotnet-hostfxr-10.0-10.0.15-1.aarch64.rpm \
-            /tmp/dotnet-runtime-deps-10.0-10.0.15-1.aarch64.rpm \
-            /tmp/dotnet-runtime-10.0-10.0.15-1.aarch64.rpm; \
+            /tmp/dotnet-host-10.0.16-1.aarch64.rpm \
+            /tmp/dotnet-hostfxr-10.0-10.0.16-1.aarch64.rpm \
+            /tmp/dotnet-runtime-deps-10.0-10.0.16-1.aarch64.rpm \
+            /tmp/dotnet-runtime-10.0-10.0.16-1.aarch64.rpm; \
     fi
 RUN if [ "$(uname -m)" = "x86_64" ]; then \
         zypper -n install \
-            /tmp/dotnet-host-10.0.15-1.x86_64.rpm \
-            /tmp/dotnet-hostfxr-10.0-10.0.15-1.x86_64.rpm \
-            /tmp/dotnet-runtime-deps-10.0-10.0.15-1.x86_64.rpm \
-            /tmp/dotnet-runtime-10.0-10.0.15-1.x86_64.rpm; \
+            /tmp/dotnet-host-10.0.16-1.x86_64.rpm \
+            /tmp/dotnet-hostfxr-10.0-10.0.16-1.x86_64.rpm \
+            /tmp/dotnet-runtime-deps-10.0-10.0.16-1.x86_64.rpm \
+            /tmp/dotnet-runtime-10.0-10.0.16-1.x86_64.rpm; \
     fi
 
 COPY third-party.repo /etc/zypp/repos.d/packages-microsoft-com-prod.repo
@@ -83,13 +83,13 @@ RUN set -euo pipefail; sed -i 's/^\([^:]*:[^:]*:\)[^:]*\(:.*\)$/\1\2/' /etc/shad
 LABEL org.opencontainers.image.authors="https://github.com/SUSE/bci/discussions"
 LABEL org.opencontainers.image.title=".NET Runtime 10.0 for SUSE Linux Enterprise Server 16.1"
 LABEL org.opencontainers.image.description="The .NET Runtime 10.0 based on the SUSE Linux Base Container Image. The .NET packages contained in this image come from a 3rd-party repository https://packages.microsoft.com/. You can find the respective source code in https://github.com/dotnet. SUSE does not provide any support or warranties."
-LABEL org.opencontainers.image.version="10.0.15"
+LABEL org.opencontainers.image.version="10.0.16"
 LABEL org.opencontainers.image.url="https://www.suse.com/products/base-container-images/"
 LABEL org.opencontainers.image.created="%BUILDTIME%"
 LABEL org.opencontainers.image.vendor="SUSE LLC"
 LABEL org.opencontainers.image.source="%SOURCEURL%"
-LABEL org.opencontainers.image.ref.name="10.0.15-%RELEASE%"
-LABEL org.opensuse.reference="registry.suse.com/bci/dotnet-runtime:10.0.15-%RELEASE%"
+LABEL org.opencontainers.image.ref.name="10.0.16-%RELEASE%"
+LABEL org.opensuse.reference="registry.suse.com/bci/dotnet-runtime:10.0.16-%RELEASE%"
 LABEL org.openbuildservice.disturl="%DISTURL%"
 LABEL com.suse.supportlevel="l2"
 LABEL com.suse.supportlevel.until="2028-11-14"
@@ -103,7 +103,7 @@ LABEL io.artifacthub.package.readme-url="%SOURCEURL_WITH(README.md)%"
 
 
 ENV APP_UID=1654 ASPNETCORE_HTTP_PORTS=8080 DOTNET_RUNNING_IN_CONTAINER=true
-ENV DOTNET_VERSION=10.0.15
+ENV DOTNET_VERSION=10.0.16
 RUN useradd --uid=$APP_UID -U -d /app -G '' -ms /bin/bash app
 WORKDIR /app
 EXPOSE 8080

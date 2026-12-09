@@ -15,8 +15,8 @@
 
 #!UseOBSRepositories
 #!ExclusiveArch: aarch64 x86_64
-#!BuildTag: bci/dotnet-sdk:11.0.0-%RELEASE%
-#!BuildTag: bci/dotnet-sdk:11.0.0
+#!BuildTag: bci/dotnet-sdk:11.0.1-%RELEASE%
+#!BuildTag: bci/dotnet-sdk:11.0.1
 #!BuildTag: bci/dotnet-sdk:11.0
 #!BuildTag: bci/dotnet-sdk:latest
 #!BuildName: bci-dotnet-sdk-11.0
@@ -26,44 +26,44 @@ FROM registry.suse.com/bci/bci-base:16.1
 RUN set -euo pipefail; \
     zypper -n install --no-recommends SLES-release krb5 libicu libopenssl3 patterns-base-fips
 RUN mkdir -p /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.0-1.aarch64.rpm sha256:42fabd88fb1bd1a749fa54bf3c46299764a369ead8a0e44bd8ee6919d5ec1a29
-COPY dotnet-host-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.0-1.x86_64.rpm sha256:06ee37142e3c49e891ea5651ab62890986611ed5470a8083166daf0135ab5e12
-COPY dotnet-host-11.0.0-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.1-1.aarch64.rpm sha256:e42e55e9873045653c08d2d066b7ad1f16b2eaf5f07e531f17f30a833bde4776
+COPY dotnet-host-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-host-11.0.1-1.x86_64.rpm sha256:73632029233b9c080aa6f22d34a40c78e7cae6a885e5e7c3b4409cf63eec4390
+COPY dotnet-host-11.0.1-1.x86_64.rpm /tmp/
 #!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/n/netstandard-targeting-pack-2.1-8.0.8-1.x86_64.rpm sha256:4e24c4b67838c7fdaecf33e29a8247491f3188480fa9f05e166c72c262711748
 COPY netstandard-targeting-pack-2.1-8.0.8-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-targeting-pack-11.0-11.0.0-1.aarch64.rpm sha256:56bb7192606eb12c6e728ae6f9a8fbac038680eddf1754f6573488848883b789
-COPY dotnet-targeting-pack-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-targeting-pack-11.0-11.0.0-1.x86_64.rpm sha256:b42417657f4a6ea91769fcb1d2c83471b1ee83755803bb47378b84eb7edd1dda
-COPY dotnet-targeting-pack-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.0-1.aarch64.rpm sha256:ceed66b30fdcbacedb995c469754658781582b2333905ab9a5177cbb686d999c
-COPY dotnet-hostfxr-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.0-1.x86_64.rpm sha256:f95733bf6bed92ab654e43e88a42f0a184456733c9b473429989085843e780d6
-COPY dotnet-hostfxr-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.0-1.aarch64.rpm sha256:5a929872cdb0337e2936fb792f881f766b003ef284d0c2b0b953b7652f0e4e76
-COPY dotnet-runtime-deps-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.0-1.x86_64.rpm sha256:e545dbea3790e9594c7a3cf7014117bd857d65958bc8493bd23782478ed7a1c6
-COPY dotnet-runtime-deps-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.0-1.aarch64.rpm sha256:3c543038f216f89f4de9023510239ed3b0012d47bcfa287d68fd6a88afec4ad8
-COPY dotnet-runtime-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.0-1.x86_64.rpm sha256:2310ad7a0f3d92af00f3075c5ac39fbafe2d42ba4ea5e5672aedbf892dec0dea
-COPY dotnet-runtime-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-apphost-pack-11.0-11.0.0-1.aarch64.rpm sha256:5fb68c71d1b5982adb07fb077a072d1e30b909e242f2bebe8ae78e07a5dd7f08
-COPY dotnet-apphost-pack-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-apphost-pack-11.0-11.0.0-1.x86_64.rpm sha256:75a2db75e6539d2f27a2a415b78ec3688f13ab4470130cbc24f1fe8b2059637d
-COPY dotnet-apphost-pack-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-targeting-pack-11.0-11.0.0-1.aarch64.rpm sha256:e75028e95f45d6e55ec10a87f04ad939804ade293a1c2b210f028d1330adb1d8
-COPY aspnetcore-targeting-pack-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-targeting-pack-11.0-11.0.0-1.x86_64.rpm sha256:da9a61d2b84745d138ff4c7db450a912557249c9ae8852f84611019c04cae240
-COPY aspnetcore-targeting-pack-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.0-1.aarch64.rpm sha256:7fcb4cfb8ce3a7080940d9e2cb074aa19d69484c239f6317561ac583bb166e72
-COPY aspnetcore-runtime-11.0-11.0.0-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.0-1.x86_64.rpm sha256:df37add07062ccc92873d9d50cc2f33ac5144b3165b0cc9d08c092621e1149b1
-COPY aspnetcore-runtime-11.0-11.0.0-1.x86_64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-sdk-11.0-11.0.100-1.aarch64.rpm sha256:4b49d12c74f40e0da1d8dd47a82598d6e9e01cb8cdad088d0396d0e8f2ac9018
-COPY dotnet-sdk-11.0-11.0.100-1.aarch64.rpm /tmp/
-#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-sdk-11.0-11.0.100-1.x86_64.rpm sha256:0db7d8c003e8f611273d3165ae3b107e4c420844ed76a1dc71f31449f282bf08
-COPY dotnet-sdk-11.0-11.0.100-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-targeting-pack-11.0-11.0.1-1.aarch64.rpm sha256:dbdf32ef356c391c335f9a4bc977fadfde2287ce33654b2d27a8e269f94ef20e
+COPY dotnet-targeting-pack-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-targeting-pack-11.0-11.0.1-1.x86_64.rpm sha256:920e302d71f3d0affe4554b96fc9373bff85d4b2e55ff642cb2d4fe35f093e4e
+COPY dotnet-targeting-pack-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.1-1.aarch64.rpm sha256:45e03c2f83446a060f1921f4ef3027818fcce92b55563d4ec8bcb35436ca9b85
+COPY dotnet-hostfxr-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-hostfxr-11.0-11.0.1-1.x86_64.rpm sha256:225c68225086d4c3ecd9d52c528eedbe79d89141aaac1227fcadb7712aae2639
+COPY dotnet-hostfxr-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.1-1.aarch64.rpm sha256:cd31d2b8b91932196d96cbaa9473299b54d73dc292091f191792e87d27cca626
+COPY dotnet-runtime-deps-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-deps-11.0-11.0.1-1.x86_64.rpm sha256:24cf06b79eb52ed1c7d60b397de03584cb0ea8fbc394acbab85229a2be06df85
+COPY dotnet-runtime-deps-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.1-1.aarch64.rpm sha256:e76660f5008089335361f175bacf9c892312b348be11f6884f1761d51e2b4b84
+COPY dotnet-runtime-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-runtime-11.0-11.0.1-1.x86_64.rpm sha256:d270917bd374c5e8d855b8853aab1c7815053582b9e6cad1528bae2a9d07d881
+COPY dotnet-runtime-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-apphost-pack-11.0-11.0.1-1.aarch64.rpm sha256:c65dba952ed23aa387213dd18bc8c500e1a12596a2f826cd9ab0e4536df7bbbc
+COPY dotnet-apphost-pack-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-apphost-pack-11.0-11.0.1-1.x86_64.rpm sha256:eb967b44090e483532bc536a2bcf684318b3fcb872f0ba27725d9357b24063f2
+COPY dotnet-apphost-pack-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-targeting-pack-11.0-11.0.1-1.aarch64.rpm sha256:4163706c718ce982567a7f383d7c1e364e13051380521459466c46ffbf45b6a3
+COPY aspnetcore-targeting-pack-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-targeting-pack-11.0-11.0.1-1.x86_64.rpm sha256:c47ffafe8353f9d8d7da770653d792db42b15ffd3afcc36a451ab5bcb1271459
+COPY aspnetcore-targeting-pack-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.1-1.aarch64.rpm sha256:c5a6443f4454760a1089e8214721d9b42710e6023beb45c63a8879047858ac49
+COPY aspnetcore-runtime-11.0-11.0.1-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/a/aspnetcore-runtime-11.0-11.0.1-1.x86_64.rpm sha256:839e5e69440f5da706dc0615a5b7a9ce341708492641dc1a32b4c6cc35dc0049
+COPY aspnetcore-runtime-11.0-11.0.1-1.x86_64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-sdk-11.0-11.0.101-1.aarch64.rpm sha256:91724c336802fe5752534ab7f7cd6f66c7ed032a7da05d8070daa73eb5de5684
+COPY dotnet-sdk-11.0-11.0.101-1.aarch64.rpm /tmp/
+#!RemoteAssetUrl: https://packages.microsoft.com/sles/16/prod/Packages/d/dotnet-sdk-11.0-11.0.101-1.x86_64.rpm sha256:34d4afce0a61213866f6ee48c17acfb974b617f5195c124bb8c5d038e0a766e4
+COPY dotnet-sdk-11.0-11.0.101-1.x86_64.rpm /tmp/
 
 COPY third-party.gpg.key /tmp/microsoft.asc
 RUN rpm --import /tmp/microsoft.asc
@@ -71,28 +71,28 @@ RUN rpm --import /tmp/microsoft.asc
 
 RUN if [ "$(uname -m)" = "aarch64" ]; then \
         zypper -n install \
-            /tmp/dotnet-host-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-targeting-pack-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-hostfxr-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-runtime-deps-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-runtime-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-apphost-pack-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/aspnetcore-targeting-pack-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/aspnetcore-runtime-11.0-11.0.0-1.aarch64.rpm \
-            /tmp/dotnet-sdk-11.0-11.0.100-1.aarch64.rpm; \
+            /tmp/dotnet-host-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-targeting-pack-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-hostfxr-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-runtime-deps-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-runtime-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-apphost-pack-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/aspnetcore-targeting-pack-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/aspnetcore-runtime-11.0-11.0.1-1.aarch64.rpm \
+            /tmp/dotnet-sdk-11.0-11.0.101-1.aarch64.rpm; \
     fi
 RUN if [ "$(uname -m)" = "x86_64" ]; then \
         zypper -n install \
-            /tmp/dotnet-host-11.0.0-1.x86_64.rpm \
+            /tmp/dotnet-host-11.0.1-1.x86_64.rpm \
             /tmp/netstandard-targeting-pack-2.1-8.0.8-1.x86_64.rpm \
-            /tmp/dotnet-targeting-pack-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-hostfxr-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-runtime-deps-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-runtime-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-apphost-pack-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/aspnetcore-targeting-pack-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/aspnetcore-runtime-11.0-11.0.0-1.x86_64.rpm \
-            /tmp/dotnet-sdk-11.0-11.0.100-1.x86_64.rpm; \
+            /tmp/dotnet-targeting-pack-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-hostfxr-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-runtime-deps-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-runtime-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-apphost-pack-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/aspnetcore-targeting-pack-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/aspnetcore-runtime-11.0-11.0.1-1.x86_64.rpm \
+            /tmp/dotnet-sdk-11.0-11.0.101-1.x86_64.rpm; \
     fi
 
 COPY third-party.repo /etc/zypp/repos.d/packages-microsoft-com-prod.repo
@@ -117,13 +117,13 @@ RUN set -euo pipefail; sed -i 's/^\([^:]*:[^:]*:\)[^:]*\(:.*\)$/\1\2/' /etc/shad
 LABEL org.opencontainers.image.authors="https://github.com/SUSE/bci/discussions"
 LABEL org.opencontainers.image.title=".NET SDK 11.0 for SUSE Linux Enterprise Server 16.1"
 LABEL org.opencontainers.image.description="The .NET SDK 11.0 based on the SUSE Linux Base Container Image. The .NET packages contained in this image come from a 3rd-party repository https://packages.microsoft.com/. You can find the respective source code in https://github.com/dotnet. SUSE does not provide any support or warranties."
-LABEL org.opencontainers.image.version="11.0.0"
+LABEL org.opencontainers.image.version="11.0.1"
 LABEL org.opencontainers.image.url="https://www.suse.com/products/base-container-images/"
 LABEL org.opencontainers.image.created="%BUILDTIME%"
 LABEL org.opencontainers.image.vendor="SUSE LLC"
 LABEL org.opencontainers.image.source="%SOURCEURL%"
-LABEL org.opencontainers.image.ref.name="11.0.0-%RELEASE%"
-LABEL org.opensuse.reference="registry.suse.com/bci/dotnet-sdk:11.0.0-%RELEASE%"
+LABEL org.opencontainers.image.ref.name="11.0.1-%RELEASE%"
+LABEL org.opensuse.reference="registry.suse.com/bci/dotnet-sdk:11.0.1-%RELEASE%"
 LABEL org.openbuildservice.disturl="%DISTURL%"
 LABEL com.suse.supportlevel="l2"
 LABEL com.suse.supportlevel.until="2027-11-10"
