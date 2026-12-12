@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Sat Dec 12 12:07:09 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- rust 1.100 for stable, rust 1.99 for oldstable
+
+-------------------------------------------------------------------
 Thu Oct 22 20:48:16 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - rust 1.99 for stable, 1.98 to oldstable
