@@ -1,10 +1,14 @@
 from unittest.mock import patch
 
 import pytest
+from version_utils import rpm
 
 from bci_build.container_attributes import Arch
+from bci_build.os_version import OsVersion
 from bci_build.package.nvidia import NVIDIA_CONTAINERS
+from bci_build.package.nvidia import _get_built_kernel_version
 from bci_build.package.nvidia import _get_driver_branch
+from bci_build.package.nvidia import _get_kernel_versions
 from bci_build.repomdparser import RpmPackage
 
 
@@ -204,3 +208,45 @@ def test_get_kernel_ga_rpms_sl16_0():
     assert len(rpms_ga) > 0
     for r in rpms_ga:
         assert "patchinfo.ga" in r.url
+
+
+def test_nvidia_additional_versions_include_kernels():
+    """Verify that NVIDIA containers include tags for all supported kernel releases."""
+    for container in NVIDIA_CONTAINERS:
+        built_kernel = _get_built_kernel_version(
+            container.version,
+            container.os_version,
+            container.kernel_variant,
+            container.exclusive_arch,
+        )
+        kernel_versions = _get_kernel_versions(
+            container.kernel_variant, container.os_version
+        )
+        expected_kernels = [
+            k
+            for k in kernel_versions
+            if not (built_kernel and rpm.compare_versions(k, built_kernel) < 0)
+        ]
+        os_tag = f"sles{container.os_version.os_version}"
+        for k in expected_kernels:
+            expected_tag = f"{container.branch}-{k}-{container.kernel_variant}-{os_tag}"
+            assert expected_tag in container.additional_versions
+
+    # Specifically verify the latest kernel releases are present in SP7 and SL16_0
+    sp7_c = next(
+        c
+        for c in NVIDIA_CONTAINERS
+        if c.os_version == OsVersion.SP7
+        and c.branch == 620
+        and c.kernel_variant == "default"
+    )
+    assert "620-6.4.0-150700.53.97-default-sles15.7" in sp7_c.additional_versions
+
+    sl16_c = next(
+        c
+        for c in NVIDIA_CONTAINERS
+        if c.os_version == OsVersion.SL16_0
+        and c.branch == 620
+        and c.kernel_variant == "default"
+    )
+    assert "620-6.12.0-160000.42-default-sles16.0" in sl16_c.additional_versions

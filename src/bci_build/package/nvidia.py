@@ -1077,8 +1077,7 @@ def _get_kernel_ga_rpms(
 def _get_kernel_versions(variant: str, os_version: OsVersion):
     """Return all kernel versions for a given kernel variant."""
     versions = get_all_pkg_version(f"kernel-{variant}", os_version)
-    versions.reverse()
-    return versions
+    return list(reversed(versions))
 
 
 NVIDIA_CONTAINERS: list[NvidiaDriverBCI] = []
