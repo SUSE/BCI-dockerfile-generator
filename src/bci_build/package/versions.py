@@ -247,20 +247,36 @@ def fetch_package_versions_from_scc(
             for pkg in packages
             if pkg["name"] == package
         ]
-        return sorted(versions, key=cmp_to_key(lambda a, b: rpm.compare_versions(a, b)))
+        if not versions:
+            raise ValueError(
+                f"No package '{package}' found in SCC for '{os_version.os_version}/{arch}'"
+            )
+        return sorted(versions, key=cmp_to_key(rpm.compare_versions))
     except Exception as e:
         raise ValueError(
             f"Failed to get package version from SCC for '{os_version.os_version}/{arch}/{package}': {str(e)}"
         )
 
 
-def fetch_package_version(
-    version_format: ParseVersion, os_version: str, package: str, arch: Arch
-):
+def fetch_package_versions(
+    version_format: ParseVersion, os_version: OsVersion, package: str, arch: Arch
+) -> list[str]:
     if version_format in {ParseVersion.RELEASE, ParseVersion.RELEASE_INCREMENT}:
-        return fetch_package_versions_from_scc(os_version, package, arch)[-1]
+        versions = fetch_package_versions_from_scc(os_version, package, arch)
     else:
-        return fetch_package_version_from_obs(os_version, package)
+        versions = [fetch_package_version_from_obs(os_version, package)]
+
+    if not versions:
+        raise ValueError(
+            f"No package versions found for '{package}' on '{os_version.os_version}/{arch}'"
+        )
+    return versions
+
+
+def fetch_package_version(
+    version_format: ParseVersion, os_version: OsVersion, package: str, arch: Arch
+) -> str:
+    return fetch_package_versions(version_format, os_version, package, arch)[-1]
 
 
 def update_versions() -> dict[str, dict[str, str]]:
@@ -277,19 +293,23 @@ def update_versions() -> dict[str, dict[str, str]]:
         pkg_arch: Arch = Arch(pkg_info.get("package_arch", "x86_64"))
 
         for os_version in pkg_info["latest"].keys():
-            pkg_version: str = fetch_package_version(
+            pkg_versions = fetch_package_versions(
                 version_format, OsVersion.parse(os_version), pkg_name, pkg_arch
             )
 
-            new_version = format_version(pkg_version, version_format)
+            new_version = format_version(pkg_versions[-1], version_format)
             pkg_info["latest"][os_version] = new_version
 
             if "release_history" in pkg_info:
-                if os_version in pkg_info["release_history"]:
-                    if new_version not in pkg_info["release_history"][os_version]:
-                        pkg_info["release_history"][os_version].append(new_version)
-                else:
-                    pkg_info["release_history"][os_version] = [new_version]
+                formatted_versions = [
+                    format_version(v, version_format) for v in pkg_versions
+                ]
+                current_history = set(pkg_info["release_history"].get(os_version, []))
+                current_history.update(formatted_versions)
+                pkg_info["release_history"][os_version] = sorted(
+                    current_history,
+                    key=cmp_to_key(rpm.compare_versions),
+                )
 
     return package_versions
 

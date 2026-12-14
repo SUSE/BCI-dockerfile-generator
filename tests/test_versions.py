@@ -4,6 +4,8 @@ import pytest
 
 from bci_build.container_attributes import Arch
 from bci_build.os_version import OsVersion
+from bci_build.package.versions import fetch_package_version
+from bci_build.package.versions import fetch_package_versions
 from bci_build.package.versions import format_version
 from bci_build.package.versions import get_all_pkg_version
 from bci_build.package.versions import get_pkg_version
@@ -52,22 +54,22 @@ def fake_package_versions():
     }
 
 
-def fake_fetch_package_version(
-    version_format: ParseVersion, os_version: str, package: str, arch: Arch
-) -> str:
+def fake_fetch_package_versions(
+    version_format: ParseVersion, os_version: OsVersion, package: str, arch: Arch
+) -> list[str]:
     new_versions = {
         "pkg1": {
-            OsVersion.SL16_0: "1.5",
-            OsVersion.SL16_1: "1.5",
-            OsVersion.SP7: "1.5",
-            OsVersion.TUMBLEWEED: "2.0",
+            OsVersion.SL16_0: ["1.5"],
+            OsVersion.SL16_1: ["1.5"],
+            OsVersion.SP7: ["1.5"],
+            OsVersion.TUMBLEWEED: ["2.0"],
         },
         "pkg2": {
-            OsVersion.SL16_0: "1.1.1",
-            OsVersion.TUMBLEWEED: "1.2.0",
+            OsVersion.SL16_0: ["1.1.1"],
+            OsVersion.TUMBLEWEED: ["1.2.0"],
         },
         "pkg3": {
-            OsVersion.SL16_0: "6.12.0-160000.26.1",
+            OsVersion.SL16_0: ["6.12.0-160000.26.1", "6.12.0-160000.27.1"],
         },
     }
 
@@ -117,8 +119,8 @@ def test_update_versions():
         return_value=fake_package_versions(),
     ):
         with patch(
-            "bci_build.package.versions.fetch_package_version",
-            side_effect=fake_fetch_package_version,
+            "bci_build.package.versions.fetch_package_versions",
+            side_effect=fake_fetch_package_versions,
         ):
             new_versions = update_versions()
 
@@ -137,7 +139,7 @@ def test_update_versions():
                 "1.1.1",
             ]
 
-            assert new_versions["pkg3"]["latest"]["16.0"] == "6.12.0-160000.26"
+            assert new_versions["pkg3"]["latest"]["16.0"] == "6.12.0-160000.27"
             assert new_versions["pkg3"]["release_history"]["16.0"] == [
                 "6.12.0-160000.5",
                 "6.12.0-160000.6",
@@ -145,7 +147,34 @@ def test_update_versions():
                 "6.12.0-160000.8",
                 "6.12.0-160000.9",
                 "6.12.0-160000.26",
+                "6.12.0-160000.27",
             ]
+
+
+def test_fetch_package_version():
+    with patch(
+        "bci_build.package.versions.fetch_package_versions",
+        return_value=["1.0.0", "1.1.0"],
+    ):
+        assert (
+            fetch_package_version(
+                ParseVersion.PATCH, OsVersion.SL16_0, "pkg", Arch.X86_64
+            )
+            == "1.1.0"
+        )
+
+
+def test_fetch_package_versions_empty():
+    with (
+        patch(
+            "bci_build.package.versions.fetch_package_versions_from_scc",
+            return_value=[],
+        ),
+        pytest.raises(ValueError, match="No package versions found"),
+    ):
+        fetch_package_versions(
+            ParseVersion.RELEASE, OsVersion.SL16_0, "pkg", Arch.X86_64
+        )
 
 
 def test_format_version():
