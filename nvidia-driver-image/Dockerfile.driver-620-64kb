@@ -17,6 +17,7 @@
 #!ExclusiveArch: aarch64
 #!BuildTag: third-party/nvidia/driver:620-64kb-sles%OS_VERSION_ID_SP%-%RELEASE%
 #!BuildTag: third-party/nvidia/driver:620-64kb-sles%OS_VERSION_ID_SP%
+#!BuildTag: third-party/nvidia/driver:620-6.12.0-160000.42-64kb-sles16.0
 #!BuildTag: third-party/nvidia/driver:620-6.12.0-160000.41-64kb-sles16.0
 #!BcntSyncTag: nvidia-driver-image
 #!BuildName: nvidia-driver-620-64kb
