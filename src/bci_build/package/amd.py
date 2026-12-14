@@ -235,6 +235,13 @@ class AMDDriverBCI(ThirdPartyRepoMixin, DevelopmentContainer):
         super().prepare_template()
 
         kernel_ga_version = KERNEL_GA_VERSIONS[self.os_version]
+        kernel_ga_rpms = filter(lambda p: p.name.startswith("kernel-"), self._rpms)
+
+        # ensure Kernel packages exist, otherwise the build will fail
+        for pkg in kernel_ga_rpms:
+            requests.head(
+                pkg.url, headers={"User-Agent": "BCI Generator"}
+            ).raise_for_status()
 
         self.build_stage_custom_end += "\n" + CUSTOM_END_TEMPLATE.render(
             image=self,
