@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 14 21:31:34 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- rust 1.99 for stable, 1.98 to oldstable
+
+-------------------------------------------------------------------
 Wed Oct 14 16:03:47 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - switch to released mode
