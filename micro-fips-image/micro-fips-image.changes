@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 15 18:02:40 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- include patterns-base-fips
+
+-------------------------------------------------------------------
 Wed Dec  2 10:05:14 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - embed the BCI eula
