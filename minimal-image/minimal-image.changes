@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 15 18:03:04 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- include patterns-base-fips
+
+-------------------------------------------------------------------
 Fri Oct 30 14:56:07 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - switch to coreutils-single for smaller footprint
