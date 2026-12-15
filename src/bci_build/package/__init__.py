@@ -1533,6 +1533,8 @@ from .node import NODE_CONTAINERS  # noqa: E402
 from .nvidia import NVIDIA_CONTAINERS  # noqa: E402
 from .opencode import OPENCODE_CONTAINERS  # noqa: E402
 from .openjdk import OPENJDK_CONTAINERS  # noqa: E402
+from .openshell import OPENSHELL_SANDBOX_CONTAINERS  # noqa: E402
+from .openshell import OPENSHELL_SUPERVISOR_CONTAINERS  # noqa: E402
 from .php import PHP_CONTAINERS  # noqa: E402
 from .postfix import POSTFIX_CONTAINERS  # noqa: E402
 from .postgres import POSTGRES_CONTAINERS  # noqa: E402
@@ -1584,6 +1586,8 @@ ALL_CONTAINER_IMAGE_NAMES: dict[str, BaseContainerImage] = {
         *RUST_CONTAINERS,
         *GEMINI_CONTAINERS,
         *OPENCODE_CONTAINERS,
+        *OPENSHELL_SANDBOX_CONTAINERS,
+        *OPENSHELL_SUPERVISOR_CONTAINERS,
         *GIT_CONTAINERS,
         *GOLANG_CONTAINERS,
         *KIWI_CONTAINERS,
