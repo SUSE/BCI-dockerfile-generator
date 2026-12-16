@@ -260,6 +260,7 @@ KUBEVIRT_CONTAINERS = (
                     "tar",
                     "util-linux-systemd",
                 ]
+                + os_version.fips_compatibility_packages
             ),
             entrypoint=["/usr/bin/virt-handler"],
         )
@@ -290,6 +291,7 @@ KUBEVIRT_CONTAINERS = (
                     "libcap-progs",
                     "shadow",
                 ]
+                + os_version.fips_compatibility_packages
                 + (["ncat"] if os_version != OsVersion.TUMBLEWEED else [])
                 + (["usbredir"] if os_version == OsVersion.TUMBLEWEED else [])
             ),
@@ -420,6 +422,7 @@ KUBEVIRT_CONTAINERS = (
                     "python3",
                     "shadow",
                 ]
+                + os_version.fips_compatibility_packages
             ),
             entrypoint=["/usr/bin/sidecar-shim"],
         )
@@ -440,6 +443,7 @@ KUBEVIRT_CONTAINERS = (
                     "bash",
                     "shadow",
                 ]
+                + os_version.fips_compatibility_packages
             ),
             entrypoint=["/entrypoint.sh"],
         )

@@ -107,7 +107,9 @@ PROMETHEUS_CONTAINERS = [
         pretty_name="Prometheus",
         os_version=os_version,
         is_latest=os_version in CAN_BE_LATEST_OS_VERSION,
-        package_list=[_PROMETHEUS_PACKAGE_NAME, "curl"],
+        package_list=sorted(
+            [_PROMETHEUS_PACKAGE_NAME, "curl"] + os_version.fips_compatibility_packages
+        ),
         version="%%prometheus_patch_version%%",
         from_target_image=generate_from_image_tag(os_version, "bci-micro"),
         additional_versions=[

@@ -86,6 +86,7 @@ def _get_python_kwargs(
     package_list = (
         (["lifecycle-data-sle-module-python3"] if os_version.is_sle15 else [])
         + os_version.lifecycle_data_pkg
+        + os_version.fips_compatibility_packages
         + [py3]
         + [pip3]
     )

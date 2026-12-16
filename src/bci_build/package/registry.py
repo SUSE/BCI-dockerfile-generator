@@ -40,11 +40,14 @@ REGISTRY_CONTAINERS = [
             )
         ],
         license="Apache-2.0",
-        package_list=[
-            "apache2-utils",
-            "ca-certificates-mozilla",
-            "distribution-registry",
-        ],
+        package_list=sorted(
+            [
+                "apache2-utils",
+                "ca-certificates-mozilla",
+                "distribution-registry",
+            ]
+            + os_version.fips_compatibility_packages
+        ),
         entrypoint=["/usr/bin/registry"],
         entrypoint_user="registry",
         cmd=["serve", "/etc/registry/config.yml"],

@@ -77,6 +77,7 @@ def _get_node_kwargs(
             + (["update-alternatives"] if os_version.is_sle15 else [])
             + (node_devel_deps if build_flavor != "micro" else [])
             + os_version.common_devel_packages
+            + os_version.fips_compatibility_packages
         ),
         "replacements_via_service": [
             Replacement(
