@@ -13,5 +13,7 @@ This documentation and the build recipe are licensed as Apache-2.0.
 The container itself contains various software components under various open source licenses listed in the associated
 Software Bill of Materials (SBOM).
 
+On aarch64, this image is a tech preview. Do not use it for production there.
+
 This image is based on [SUSE Linux Enterprise Server](https://www.suse.com/products/server/), a reliable,
 secure, and scalable server operating system built to power mission-critical workloads in physical and virtual environments.
