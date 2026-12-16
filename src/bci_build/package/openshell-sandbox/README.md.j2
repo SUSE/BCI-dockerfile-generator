@@ -1,0 +1,26 @@
+# The {{ image.pretty_name }} container image
+
+{% include 'badges.j2' %}
+
+## Description
+
+[OpenShell](https://github.com/ai-openshell/openshell) provides isolated environments
+for executing untrusted AI and agent workloads securely.
+
+This container image contains the static OpenShell sandbox runtime binary
+(`/openshell-sandbox`). The OpenShell Podman driver side-loads this image as a
+read-only volume at `/opt/openshell/bin` inside workload containers to execute
+commands in an isolated environment.
+
+## Usage
+
+The sandbox runtime image is intended to be side-loaded as an image volume into
+workload containers by the OpenShell Podman driver.
+
+To test or execute the sandbox runtime binary directly using Podman:
+
+```ShellSession
+podman run --rm {{ image.pretty_reference }}
+```
+
+{% include 'licensing_and_eula.j2' %}
