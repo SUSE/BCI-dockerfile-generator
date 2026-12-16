@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 11:51:53 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- set to tech preview on aarch64
+
+-------------------------------------------------------------------
 Fri Sep 18 14:51:10 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - First version of the KubeVirt cdi-apiserver 1.66 BCI
