@@ -281,6 +281,7 @@ def _get_packages(os_version: OsVersion):
         Package("python3-wheel", PackageType.BOOTSTRAP),
         # runtime requirement to load amdgpu-dkms
         Package("kmod", PackageType.IMAGE),
+        *os_version.fips_compatibility_packages,
         *os_version.release_package_names,
     ]
 

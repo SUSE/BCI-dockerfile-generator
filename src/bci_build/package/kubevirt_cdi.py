@@ -125,13 +125,16 @@ KUBEVIRT_CDI_CONTAINERS = (
                 "cloner",
                 cdi_version,
                 os_version,
-                package_list=[
-                    f"{_cdi_pkg(cdi_version)}-cloner",
-                    "curl",
-                    "tar",
-                    "util-linux",
-                    "shadow",
-                ],
+                package_list=sorted(
+                    [
+                        f"{_cdi_pkg(cdi_version)}-cloner",
+                        "curl",
+                        "tar",
+                        "util-linux",
+                        "shadow",
+                    ]
+                    + os_version.fips_compatibility_packages
+                ),
             ),
             entrypoint=["/usr/bin/cloner_startup.sh"],
         )
@@ -155,18 +158,21 @@ KUBEVIRT_CDI_CONTAINERS = (
                 "importer",
                 cdi_version,
                 os_version,
-                package_list=[
-                    f"{_cdi_pkg(cdi_version)}-importer",
-                    "curl",
-                    "nbdkit-server",
-                    "nbdkit-basic-filters",
-                    "nbdkit-curl-plugin",
-                    "nbdkit-xz-filter",
-                    "qemu-img",
-                    "shadow",
-                    "tar",
-                    "util-linux",
-                ],
+                package_list=sorted(
+                    [
+                        f"{_cdi_pkg(cdi_version)}-importer",
+                        "curl",
+                        "nbdkit-server",
+                        "nbdkit-basic-filters",
+                        "nbdkit-curl-plugin",
+                        "nbdkit-xz-filter",
+                        "qemu-img",
+                        "shadow",
+                        "tar",
+                        "util-linux",
+                    ]
+                    + os_version.fips_compatibility_packages
+                ),
             ),
             entrypoint=["/usr/bin/virt-cdi-importer", "-alsologtostderr"],
         )
@@ -178,7 +184,10 @@ KUBEVIRT_CDI_CONTAINERS = (
                 "operator",
                 cdi_version,
                 os_version,
-                package_list=[f"{_cdi_pkg(cdi_version)}-operator", "shadow"],
+                package_list=sorted(
+                    [f"{_cdi_pkg(cdi_version)}-operator", "shadow"]
+                    + os_version.fips_compatibility_packages
+                ),
             ),
             entrypoint=["/usr/bin/virt-cdi-operator"],
         )
@@ -202,15 +211,18 @@ KUBEVIRT_CDI_CONTAINERS = (
                 "uploadserver",
                 cdi_version,
                 os_version,
-                package_list=[
-                    f"{_cdi_pkg(cdi_version)}-uploadserver",
-                    "curl",
-                    "libnbd",
-                    "qemu-img",
-                    "shadow",
-                    "tar",
-                    "util-linux",
-                ],
+                package_list=sorted(
+                    [
+                        f"{_cdi_pkg(cdi_version)}-uploadserver",
+                        "curl",
+                        "libnbd",
+                        "qemu-img",
+                        "shadow",
+                        "tar",
+                        "util-linux",
+                    ]
+                    + os_version.fips_compatibility_packages
+                ),
             ),
             entrypoint=["/usr/bin/virt-cdi-uploadserver", "-alsologtostderr"],
         )

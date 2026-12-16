@@ -130,6 +130,8 @@ class OsVersion(enum.Enum):
         r = {"findutils", "gawk", "git-core", "curl", "procps"}
         if self.is_tumbleweed or self.is_sl16:
             r.add("util-linux")
+        if self.is_sl16:
+            r.add("libcurl-mini4")
 
         return sorted(list(r))
 

@@ -163,7 +163,9 @@ COPY idexec /usr/local/bin/idexec
             tag_version=mariadb_version,
             pretty_name="MariaDB Client",
             support_level=SupportLevel.L3,
-            package_list=["mariadb-client"],
+            package_list=sorted(
+                ["mariadb-client"] + os_version.fips_compatibility_packages
+            ),
             build_recipe_type=BuildType.DOCKER,
             cmd=["mariadb"],
             replacements_via_service=[

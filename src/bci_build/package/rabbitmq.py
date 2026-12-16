@@ -52,6 +52,7 @@ RABBITMQ_CONTAINERS = [
         package_list=sorted(
             ["hostname", "rabbitmq-server", "glibc-locale-base"]
             + (["systemd", "xz", "grep", "sed"] if os_version.is_tumbleweed else [])
+            + os_version.fips_compatibility_packages
         ),
         build_stage_custom_end=(
             generate_systemd_tmpfiles_command("rabbitmq-server.conf", use_target=True)

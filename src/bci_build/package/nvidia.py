@@ -628,44 +628,54 @@ def _get_compute_packages(
 
 
 def _get_packages(os_version: OsVersion) -> list[Package]:
-    packages: list[Package] = [
-        # needed by kernel GA packages
-        # since kernel GA packages are using RemoteAssetUrl a few dependencies
-        # are not solved by zypper automatically
-        Package("dwarves", PackageType.BOOTSTRAP),
-        Package("elfutils", PackageType.BOOTSTRAP),
-        Package("gcc", PackageType.BOOTSTRAP),
-        Package("libelf-devel", PackageType.BOOTSTRAP),
-        Package("pesign-obs-integration", PackageType.BOOTSTRAP),
-        Package("zstd", PackageType.BOOTSTRAP),
-        # needed by nvidia packages
-        Package("dracut", PackageType.BOOTSTRAP),
-        Package("gcc-c++", PackageType.BOOTSTRAP),
-        Package("make", PackageType.BOOTSTRAP),
-        Package("mokutil", PackageType.BOOTSTRAP),
-        Package("pciutils", PackageType.BOOTSTRAP),
-        Package("perl-Bootloader", PackageType.BOOTSTRAP),
-        Package("python3", PackageType.BOOTSTRAP),
-        Package("systemd", PackageType.BOOTSTRAP),
-        Package("xz", PackageType.BOOTSTRAP),
-        # needed by nvidia-driver script
-        Package("awk", PackageType.IMAGE),
-        Package("findutils", PackageType.IMAGE),
-        Package("grep", PackageType.IMAGE),
-        Package("jq", PackageType.IMAGE),
-        Package("kmod", PackageType.IMAGE),
-        (
-            Package("rpm-ndb", PackageType.IMAGE)
-            if os_version.is_sle15
-            else Package("rpm", PackageType.IMAGE)
-        ),
-        Package("sed", PackageType.IMAGE),
-        Package("util-linux", PackageType.IMAGE),
-        Package("util-linux-systemd", PackageType.IMAGE),
-        Package("infiniband-diags", PackageType.IMAGE),
-        # the nvidia-fabricmanager start script uses 'which' to locate ibstat (bsc#1296124)
-        Package("which", PackageType.IMAGE),
-    ] + [Package(name, PackageType.IMAGE) for name in os_version.release_package_names]
+    packages: list[Package] = (
+        [
+            # needed by kernel GA packages
+            # since kernel GA packages are using RemoteAssetUrl a few dependencies
+            # are not solved by zypper automatically
+            Package("dwarves", PackageType.BOOTSTRAP),
+            Package("elfutils", PackageType.BOOTSTRAP),
+            Package("gcc", PackageType.BOOTSTRAP),
+            Package("libelf-devel", PackageType.BOOTSTRAP),
+            Package("pesign-obs-integration", PackageType.BOOTSTRAP),
+            Package("zstd", PackageType.BOOTSTRAP),
+            # needed by nvidia packages
+            Package("dracut", PackageType.BOOTSTRAP),
+            Package("gcc-c++", PackageType.BOOTSTRAP),
+            Package("make", PackageType.BOOTSTRAP),
+            Package("mokutil", PackageType.BOOTSTRAP),
+            Package("pciutils", PackageType.BOOTSTRAP),
+            Package("perl-Bootloader", PackageType.BOOTSTRAP),
+            Package("python3", PackageType.BOOTSTRAP),
+            Package("systemd", PackageType.BOOTSTRAP),
+            Package("xz", PackageType.BOOTSTRAP),
+            # needed by nvidia-driver script
+            Package("gawk", PackageType.IMAGE),
+            Package("findutils", PackageType.IMAGE),
+            Package("grep", PackageType.IMAGE),
+            Package("jq", PackageType.IMAGE),
+            Package("kmod", PackageType.IMAGE),
+            (
+                Package("rpm-ndb", PackageType.IMAGE)
+                if os_version.is_sle15
+                else Package("rpm", PackageType.IMAGE)
+            ),
+            Package("sed", PackageType.IMAGE),
+            Package("util-linux", PackageType.IMAGE),
+            Package("util-linux-systemd", PackageType.IMAGE),
+            Package("infiniband-diags", PackageType.IMAGE),
+            # the nvidia-fabricmanager start script uses 'which' to locate ibstat (bsc#1296124)
+            Package("which", PackageType.IMAGE),
+        ]
+        + [
+            Package(name, PackageType.IMAGE)
+            for name in os_version.release_package_names
+        ]
+        + [
+            Package(name, PackageType.IMAGE)
+            for name in os_version.fips_compatibility_packages
+        ]
+    )
 
     if os_version in (OsVersion.SL16_0, OsVersion.SL16_1):
         packages += [

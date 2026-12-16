@@ -45,6 +45,7 @@ TIGERVNC_CONTAINERS = [
             + (["xsession", "xinput"] if os_version.is_tumbleweed else [])
             # workaround xf86-input-evdev pulling udev/kmod/rpm
             + (["rpm-ndb", "sysvinit-tools"] if os_version.is_sle15 else [])
+            + os_version.fips_compatibility_packages
         ),
         replacements_via_service=[
             Replacement(

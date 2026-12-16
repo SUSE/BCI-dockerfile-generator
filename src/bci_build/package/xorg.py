@@ -150,6 +150,7 @@ XORG_CLIENT_CONTAINERS = [
             +
             # Provides necessary codecs for video/audio playback
             (["libavcodec58_134"] if os_version.is_sle15 else ["libavcodec61"])
+            + os_version.fips_compatibility_packages
         ),
         support_level=SupportLevel.L3,
         supported_until=KIOSK_SUPPORT_ENDS,

@@ -52,6 +52,7 @@ def _get_ruby_kwargs(
         # nokogiri requires also libxml2 and libyaml
         # but these are already in the image
         + (["libxslt1"] if os_version.is_sle15 else ["libexslt0"])
+        + os_version.fips_compatibility_packages
     )
 
     if not is_micro:

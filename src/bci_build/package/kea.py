@@ -30,7 +30,10 @@ KEA_DHCP_CONTAINERS = [
         version_in_uid=False,
         support_level=SupportLevel.L3,
         pretty_name="Kea DHCP Server",
-        package_list=sorted(["kea", "grep", "sed", "util-linux"]),
+        package_list=sorted(
+            ["kea", "grep", "sed", "util-linux"]
+            + os_version.fips_compatibility_packages
+        ),
         build_stage_custom_end=generate_systemd_tmpfiles_command(None, use_target=True),
         min_release_counter={OsVersion.SL16_1: 30},
         custom_end=(SET_BLKID_SCAN if os_version.is_sle15 else "")
