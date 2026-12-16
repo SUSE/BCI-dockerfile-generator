@@ -28,7 +28,7 @@ COPY --from=target / /target
 
 RUN set -euo pipefail; \
     export PERMCTL_ALLOW_INSECURE_MODE_IF_NO_PROC=1 SOURCE_DATE_EPOCH=0; \
-    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends glibc-locale-base hostname rabbitmq-server
+    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends glibc-locale-base hostname patterns-base-fips rabbitmq-server
 # changing user id and group id created by package installation to stable values
 RUN set -euo pipefail; \
     chroot /target chown -R --from=rabbitmq 497 /; \
