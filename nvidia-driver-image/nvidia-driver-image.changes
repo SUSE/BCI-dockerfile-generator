@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 23:11:20 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- rerender template (package ordering and or naming)
+
+-------------------------------------------------------------------
 Wed Dec 16 14:50:17 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - add which
