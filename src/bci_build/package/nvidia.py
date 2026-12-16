@@ -663,6 +663,8 @@ def _get_packages(os_version: OsVersion) -> list[Package]:
         Package("util-linux", PackageType.IMAGE),
         Package("util-linux-systemd", PackageType.IMAGE),
         Package("infiniband-diags", PackageType.IMAGE),
+        # the nvidia-fabricmanager start script uses 'which' to locate ibstat (bsc#1296124)
+        Package("which", PackageType.IMAGE),
     ] + [Package(name, PackageType.IMAGE) for name in os_version.release_package_names]
 
     if os_version in (OsVersion.SL16_0, OsVersion.SL16_1):
