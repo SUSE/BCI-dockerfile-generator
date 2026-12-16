@@ -35,6 +35,14 @@ staging_build:
         target_project: home:pushman:BCI:CR:16.2:Staging
     - branch_package:
         source_project: home:pushman:BCI:CR:16.2
+        source_package: openshell-sandbox-image
+        target_project: home:pushman:BCI:CR:16.2:Staging
+    - branch_package:
+        source_project: home:pushman:BCI:CR:16.2
+        source_package: openshell-supervisor-image
+        target_project: home:pushman:BCI:CR:16.2:Staging
+    - branch_package:
+        source_project: home:pushman:BCI:CR:16.2
         source_package: sle16-kernel-module-devel-image
         target_project: home:pushman:BCI:CR:16.2:Staging
   filters:
@@ -78,6 +86,12 @@ refresh_devel_BCI:
     - trigger_services:
         project: devel:BCI:16.2
         package: nano-image
+    - trigger_services:
+        project: devel:BCI:16.2
+        package: openshell-sandbox-image
+    - trigger_services:
+        project: devel:BCI:16.2
+        package: openshell-supervisor-image
     - trigger_services:
         project: devel:BCI:16.2
         package: sle16-kernel-module-devel-image
