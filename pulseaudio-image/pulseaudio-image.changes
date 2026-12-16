@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 23:11:20 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- rerender template (package ordering and or naming)
+
+-------------------------------------------------------------------
 Mon Nov 16 10:02:09 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - deinstall compat-usrmerge-utils
