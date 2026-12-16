@@ -333,7 +333,8 @@ FIPS_MICRO_CONTAINERS = [
         cmd=["/bin/sh"],
         package_list=sorted(
             [pkg.name for pkg in _get_micro_package_list(os_version)]
-            + ["patterns-base-fips", "libopenssl3"]
+            + ["libopenssl3"]
+            + (["patterns-base-fips"] if not os_version.is_sl16 else [])
         ),
         build_stage_custom_end=textwrap.dedent(
             f"""
