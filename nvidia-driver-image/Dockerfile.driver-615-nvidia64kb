@@ -30,7 +30,7 @@ COPY --from=target / /target
 RUN set -euo pipefail; zypper -n install --no-recommends dwarves elfutils gcc libelf-devel pesign-obs-integration zstd dracut gcc-c++ make mokutil pciutils perl-Bootloader python3 systemd xz gcc13 suse-kernel-rpm-scriptlets libOpenCL1 libtirpc3 update-alternatives
 RUN set -euo pipefail; \
     export PERMCTL_ALLOW_INSECURE_MODE_IF_NO_PROC=1 SOURCE_DATE_EPOCH=0; \
-    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends awk findutils grep jq kmod rpm sed util-linux util-linux-systemd infiniband-diags SLES-release libtirpc3
+    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends awk findutils grep jq kmod rpm sed util-linux util-linux-systemd infiniband-diags which SLES-release libtirpc3
 RUN mkdir -p /tmp/
 #!RemoteAssetUrl: https://developer.download.nvidia.com/compute/cuda/repos/suse16/x86_64/dkms-3.4.5-1.noarch.rpm dkms-3.4.5-1.x86_64.rpm sha256:61119d95d7a96f1053c1e8a8c05a3eb7696b1815c8279e15727c7ff733dca2cd
 COPY dkms-3.4.5-1.x86_64.rpm /tmp/
