@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 21:51:23 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- avoid listing the pattern package twice
+
+-------------------------------------------------------------------
 Tue Dec 15 18:03:04 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - include patterns-base-fips
