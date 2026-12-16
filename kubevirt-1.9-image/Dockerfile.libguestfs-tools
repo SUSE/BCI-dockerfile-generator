@@ -28,7 +28,7 @@ COPY --from=target / /target
 
 RUN set -euo pipefail; \
     export PERMCTL_ALLOW_INSECURE_MODE_IF_NO_PROC=1 SOURCE_DATE_EPOCH=0; \
-    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends bash kubevirt1.9-libguestfs-tools shadow
+    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends bash kubevirt1.9-libguestfs-tools patterns-base-fips shadow
 # sanity check that the version from the tag is equal to the version of kubevirt1.9-libguestfs-tools that we expect
 RUN set -euo pipefail; \
     [ "$(rpm --root /target -q --qf '%{version}' kubevirt1.9-libguestfs-tools | \
