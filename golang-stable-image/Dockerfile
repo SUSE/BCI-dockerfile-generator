@@ -24,7 +24,7 @@
 FROM registry.suse.com/bci/bci-base:16.1
 
 RUN set -euo pipefail; \
-    zypper -n install --no-recommends go1.27 go1.27-doc make curl findutils gawk git-core procps util-linux
+    zypper -n install --no-recommends go1.27 go1.27-doc make curl findutils gawk git-core libcurl-mini4 procps util-linux
 
 # cleanup logs and temporary files
 RUN set -euo pipefail; zypper -n clean -a; \

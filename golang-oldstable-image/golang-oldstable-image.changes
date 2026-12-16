@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 23:10:51 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- include extra packages to help the build service resolver see what is in the base container
+
+-------------------------------------------------------------------
 Mon Oct 26 16:01:23 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - improve migration instructions in the README.md; hide base image support end date
