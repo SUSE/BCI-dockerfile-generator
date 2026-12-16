@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 23:10:51 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- include extra packages to help the build service resolver see what is in the base container
+
+-------------------------------------------------------------------
 Wed Nov 18 21:28:06 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - mark as l3 supported
