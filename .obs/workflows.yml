@@ -227,6 +227,14 @@ staging_build:
         target_project: home:pushman:BCI:CR:Tumbleweed:Staging
     - branch_package:
         source_project: home:pushman:BCI:CR:Tumbleweed
+        source_package: openshell-sandbox-image
+        target_project: home:pushman:BCI:CR:Tumbleweed:Staging
+    - branch_package:
+        source_project: home:pushman:BCI:CR:Tumbleweed
+        source_package: openshell-supervisor-image
+        target_project: home:pushman:BCI:CR:Tumbleweed:Staging
+    - branch_package:
+        source_project: home:pushman:BCI:CR:Tumbleweed
         source_package: pcp-image
         target_project: home:pushman:BCI:CR:Tumbleweed:Staging
     - branch_package:
@@ -522,6 +530,12 @@ refresh_devel_BCI:
     - trigger_services:
         project: devel:BCI:Tumbleweed
         package: openjdk-27-jdk-image
+    - trigger_services:
+        project: devel:BCI:Tumbleweed
+        package: openshell-sandbox-image
+    - trigger_services:
+        project: devel:BCI:Tumbleweed
+        package: openshell-supervisor-image
     - trigger_services:
         project: devel:BCI:Tumbleweed
         package: pcp-image
