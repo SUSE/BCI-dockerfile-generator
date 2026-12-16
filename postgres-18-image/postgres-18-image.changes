@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec 16 08:54:21 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- Disable WAL archiving when running the temporary server
+
+-------------------------------------------------------------------
 Tue Nov 24 16:02:54 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - fix tag conflict with contrib
