@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Thu Dec 17 13:48:20 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- Reintroduce version 31.70
+
+-------------------------------------------------------------------
 Thu Dec 17 06:00:33 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - include extra packages to help the build service resolver see what is in the base container
