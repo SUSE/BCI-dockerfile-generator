@@ -28,7 +28,7 @@ COPY --from=target / /target
 RUN set -euo pipefail; zypper -n install --no-recommends awk dwarves elfutils gcc libelf-devel pesign-obs-integration zstd autoconf automake bc bison dracut flex gawk libzstd-devel make mokutil perl perl-Bootloader python3 python3-setuptools python3-wheel gcc13 suse-kernel-rpm-scriptlets
 RUN set -euo pipefail; \
     export PERMCTL_ALLOW_INSECURE_MODE_IF_NO_PROC=1 SOURCE_DATE_EPOCH=0; \
-    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends rpm kmod SLES-release
+    zypper -n --installroot /target --gpg-auto-import-keys install --no-recommends rpm kmod patterns-base-fips SLES-release
 RUN mkdir -p /tmp/
 #!RemoteAssetUrl: https://repo.radeon.com/amdgpu/31.50/sle/16.0/main/x86_64/amdgpu-dkms-7.1.3.31500000-2390945.noarch.rpm amdgpu-dkms-7.1.3.31500000-2390945.x86_64.rpm sha256:9150c9368e79b82ce1997de26064874f59b00676a194e9e5545a3e17a2e8cdb9
 COPY amdgpu-dkms-7.1.3.31500000-2390945.x86_64.rpm /tmp/
