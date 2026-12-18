@@ -22,7 +22,7 @@ dependencies = [
     "GitPython >=3.2.1",
     "oras >=0.2.44",
     "requests >= 2.34.2",
-    "urllib3 >= 2.8.0",
+    "urllib3 >= 2.8.1",
     "version-utils >= 0.3.2",
     "backports.zstd >= 1.6.0 ; python_version < '3.14'",
 ]
