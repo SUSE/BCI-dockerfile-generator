@@ -116,23 +116,13 @@ def _get_kubevirt_kwargs(
             )
             + (
                 textwrap.dedent(f"""
-            {DOCKERFILE_RUN} useradd -u {user} --create-home -s /bin/bash virt-{service}
+            {DOCKERFILE_RUN} useradd --root /target -u {user} --create-home -s /bin/bash virt-{service}
             """)
                 if user != "0"
                 else ""
             )
         ),
-    } | (
-        {
-            "custom_end": textwrap.dedent(f"""
-            COPY --from=builder /etc/passwd /etc/passwd
-            COPY --from=builder /etc/group /etc/group
-            COPY --from=builder /home/virt-{service} /home/virt-{service}
-            """),
-        }
-        if custom_end
-        else {}
-    )
+    }
 
 
 def _get_libguestfs_kwargs(kubevirt_version: str, os_version: OsVersion) -> dict:
@@ -174,12 +164,9 @@ def _get_libguestfs_kwargs(kubevirt_version: str, os_version: OsVersion) -> dict
         {DOCKERFILE_RUN} rpm --root /target --nodeps -e zypper rpm libzypp libsolv-tools-base supermin
         """)
 
-    kwargs["custom_end"] += textwrap.dedent(f"""
+    kwargs["custom_end"] = textwrap.dedent(f"""
         COPY --from=builder /usr/local/lib/guestfs/appliance /usr/local/lib/guestfs/appliance
         {DOCKERFILE_RUN} install -p -m 0755 /usr/share/{_kubevirt_dir(kubevirt_version)}/libguestfs-tools/entrypoint.sh /entrypoint.sh
-
-        # cross-stage COPY leaves the home dir root-owned
-        {DOCKERFILE_RUN} chown -R 1001:users /home/virt-libguestfs-tools
         """)
     return kwargs
 

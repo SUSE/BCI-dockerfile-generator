@@ -1,11 +1,10 @@
 """Build descriptions for the vnc container, which is part of the
 SUSE containerized kiosk solution."""
 
-import textwrap
-
 from bci_build.container_attributes import SupportLevel
 from bci_build.os_version import ALL_NONBASE_OS_VERSIONS
 from bci_build.os_version import CAN_BE_LATEST_SLFO_OS_VERSION
+from bci_build.package import DOCKERFILE_RUN
 from bci_build.package import SET_BLKID_SCAN
 from bci_build.package import ApplicationStackContainer
 from bci_build.package.helpers import generate_from_image_tag
@@ -64,13 +63,8 @@ TIGERVNC_CONTAINERS = [
             parse_version=ParseVersion.MAJOR,
             use_target=True,
         )
-        + "\nRUN useradd -m -u 1000 -U user",
-        custom_end=textwrap.dedent("""
-            COPY --from=builder /etc/passwd /etc/passwd
-            COPY --from=builder /etc/group /etc/group
-            COPY --from=builder /home/user /home/user
-            """)
-        + (f"{SET_BLKID_SCAN}\n" if os_version.is_sle15 else ""),
+        + f"\n{DOCKERFILE_RUN} useradd --root /target -m -u 1000 -U user",
+        custom_end=(f"{SET_BLKID_SCAN}\n" if os_version.is_sle15 else ""),
     )
     for os_version in ALL_NONBASE_OS_VERSIONS
 ]

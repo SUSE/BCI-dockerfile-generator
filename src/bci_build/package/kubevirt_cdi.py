@@ -97,7 +97,7 @@ def _get_cdi_kwargs(
             )
             + (
                 textwrap.dedent(f"""
-            {DOCKERFILE_RUN} useradd -u {user} --create-home -s /bin/bash cdi-{service}
+            {DOCKERFILE_RUN} useradd --root /target -u {user} --create-home -s /bin/bash cdi-{service}
             """)
                 if user != "0"
                 else ""
