@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 21 13:25:37 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- limit openshell containers to the supported archs
+
+-------------------------------------------------------------------
 Wed Dec 16 13:57:55 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - First version of the OpenShell sandbox supervisor BCI

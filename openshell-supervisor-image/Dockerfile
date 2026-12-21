@@ -14,7 +14,7 @@
 # You can contact the BCI team via https://github.com/SUSE/bci/discussions
 
 #!UseOBSRepositories
-
+#!ExclusiveArch: aarch64 x86_64
 #!BuildTag: opensuse/bci/openshell-supervisor:%%openshell_version%%-%RELEASE%
 #!BuildTag: opensuse/bci/openshell-supervisor:%%openshell_version%%
 #!BuildTag: opensuse/bci/openshell-supervisor:0
