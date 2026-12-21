@@ -290,6 +290,7 @@ KUBEVIRT_CONTAINERS = (
                     "qemu-ovmf-x86_64",
                     "libcap-progs",
                     "shadow",
+                    "timezone",
                 ]
                 + os_version.fips_compatibility_packages
                 + (["ncat"] if os_version != OsVersion.TUMBLEWEED else [])
