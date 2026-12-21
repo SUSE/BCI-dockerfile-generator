@@ -1,5 +1,6 @@
 """OpenShell related containers"""
 
+from bci_build.container_attributes import Arch
 from bci_build.container_attributes import SupportLevel
 from bci_build.os_version import CAN_BE_LATEST_OS_VERSION
 from bci_build.os_version import OsVersion
@@ -9,6 +10,8 @@ from bci_build.package.helpers import generate_from_image_tag
 from bci_build.package.helpers import generate_package_version_check
 from bci_build.replacement import Replacement
 from bci_build.util import ParseVersion
+
+OPENSHELL_EXCLUSIVE_ARCH: list[Arch] = [Arch.AARCH64, Arch.X86_64]
 
 OPENSHELL_SUPERVISOR_CONTAINERS = [
     DevelopmentContainer(
@@ -20,6 +23,7 @@ OPENSHELL_SUPERVISOR_CONTAINERS = [
         is_singleton_image=True,
         version_in_uid=False,
         version=(openshell_version := "%%openshell_version%%"),
+        exclusive_arch=OPENSHELL_EXCLUSIVE_ARCH,
         tag_version=(openshell_tag_version := "0"),
         from_target_image=generate_from_image_tag(os_version, "bci-micro"),
         package_list=["openshell-supervisor"],
@@ -57,6 +61,7 @@ OPENSHELL_SANDBOX_CONTAINERS = [
         is_singleton_image=True,
         version_in_uid=False,
         version=(openshell_version := "%%openshell_version%%"),
+        exclusive_arch=OPENSHELL_EXCLUSIVE_ARCH,
         tag_version=(openshell_tag_version := "0"),
         from_target_image=generate_from_image_tag(os_version, "bci-nano"),
         package_list=["openshell-sandbox"],
