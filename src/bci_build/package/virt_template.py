@@ -104,6 +104,7 @@ VIRT_TEMPLATE_CONTAINERS = [
     for variant in (
         VirtTemplateVariant("0.2", OsVersion.SL16_0),
         VirtTemplateVariant("0.2", OsVersion.TUMBLEWEED),
+        VirtTemplateVariant("0.3", OsVersion.TUMBLEWEED),
     )
     for service in ("apiserver", "controller")
 ]
