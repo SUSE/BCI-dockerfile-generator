@@ -7,6 +7,7 @@ from typing import Literal
 
 from bci_build.container_attributes import SupportLevel
 from bci_build.containercrate import ContainerCrate
+from bci_build.os_version import ALL_NONBASE_SLFO_OS_VERSIONS
 from bci_build.os_version import CAN_BE_LATEST_OS_VERSION
 from bci_build.os_version import _SUPPORTED_UNTIL_SLE
 from bci_build.os_version import OsVersion
@@ -196,9 +197,7 @@ PYTHON_3_13_CONTAINERS = [
             and os_version in CAN_BE_LATEST_OS_VERSION
         ),
     )
-    for os_version, flavor in product(
-        (OsVersion.SL16_0, OsVersion.SL16_1, OsVersion.TUMBLEWEED), ("base", "micro")
-    )
+    for os_version, flavor in product(ALL_NONBASE_SLFO_OS_VERSIONS, ("base", "micro"))
 ]
 
 PYTHON_3_13_CRATE = ContainerCrate(PYTHON_3_13_CONTAINERS)
