@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Mon Dec 21 12:01:23 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- add timezone
+
+-------------------------------------------------------------------
 Thu Dec 17 06:00:33 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - include extra packages to help the build service resolver see what is in the base container
