@@ -55,7 +55,7 @@ OPENSHELL_SANDBOX_CONTAINERS = [
     DevelopmentContainer(
         name="openshell-sandbox",
         pretty_name="OpenShell sandbox runtime",
-        custom_description="Static OpenShell sandbox runtime, side-loaded into workload containers by the OpenShell Podman driver.",
+        custom_description="OpenShell sandbox runtime {based_on_container}. Used for workload containers by the OpenShell Podman driver.",
         os_version=os_version,
         is_latest=os_version in CAN_BE_LATEST_OS_VERSION,
         is_singleton_image=True,
