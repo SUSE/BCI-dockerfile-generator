@@ -115,15 +115,15 @@ service to only extract the version up to a certain point via the attribute
 <code class="xref py py-attr docutils literal notranslate"><span class="pre">parse_version</span></code>.</p>
 <p>Our PostgreSQL example would result in the following code:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ApplicationStackContainer</span><span class="p">(</span>
-    <span class="n">additional_versions</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;%%pg_version%%&quot;</span><span class="p">],</span>
+    <span class="n">additional_versions</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"%%pg_version%%"</span><span class="p">],</span>
     <span class="n">env</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;PG_VERSION&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;%%pg_version%%&quot;</span><span class="p">,</span>
+        <span class="s2">"PG_VERSION"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"%%pg_version%%"</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">replacements_via_service</span><span class="o">=</span><span class="p">[</span>
         <span class="n">Replacement</span><span class="p">(</span>
-            <span class="n">regex_in_build_description</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%%</span><span class="s2">pg_version</span><span class="si">%%</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="n">package_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;postgresql14-server&quot;</span><span class="p">,</span>
-            <span class="n">parse_version</span><span class="o">=</span><span class="s2">&quot;minor&quot;</span><span class="p">,</span>
+            <span class="n">regex_in_build_description</span><span class="o">=</span><span class="s2">"</span><span class="si">%%</span><span class="s2">pg_version</span><span class="si">%%</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">package_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"postgresql14-server"</span><span class="p">,</span>
+            <span class="n">parse_version</span><span class="o">=</span><span class="s2">"minor"</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="p">],</span>
     <span class="c1"># rest follows here</span>
@@ -151,9 +151,9 @@ then you <strong>must</strong> hardcode the version using the mechanism outlined
 list of package names as strings. This will yield a <strong class="command">RUN zypper -n
 in --no-recommends $list_of_packages</strong> line in the <code class="file docutils literal notranslate"><span class="pre">Dockerfile</span></code> or the
 following XML in the kiwi build description:</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;packages</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;image&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;packages</span><span class="w"> </span><span class="na">type=</span><span class="s">"image"</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="cm">&lt;!-- one line per package --&gt;</span>
-<span class="w">  </span><span class="nt">&lt;package</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;$pkg_name&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;package</span><span class="w"> </span><span class="na">name=</span><span class="s">"$pkg_name"</span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/packages&gt;</span>
 </pre></div>
 </div>
@@ -168,9 +168,9 @@ example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">package_list</span><span class="o">=</span><span class="p">[</span>
     <span class="n">Package</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pkg_type</span><span class="o">=</span><span class="n">PackageType</span><span class="o">.</span><span class="n">BOOTSTRAP</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
-        <span class="s2">&quot;bash&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;ca-certificates-mozilla-prebuilt&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;distribution-release&quot;</span><span class="p">,</span>
+        <span class="s2">"bash"</span><span class="p">,</span>
+        <span class="s2">"ca-certificates-mozilla-prebuilt"</span><span class="p">,</span>
+        <span class="s2">"distribution-release"</span><span class="p">,</span>
     <span class="p">)</span>
 <span class="p">]</span>
 </pre></div>
