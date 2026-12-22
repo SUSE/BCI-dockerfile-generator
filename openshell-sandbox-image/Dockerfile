@@ -54,7 +54,7 @@ COPY --from=builder /target /
 # Define labels according to https://en.opensuse.org/Building_derived_containers
 # labelprefix=org.opensuse.bci.openshell.sandbox
 LABEL org.opencontainers.image.title="openSUSE Tumbleweed BCI OpenShell sandbox runtime"
-LABEL org.opencontainers.image.description="Static OpenShell sandbox runtime, side-loaded into workload containers by the OpenShell Podman driver."
+LABEL org.opencontainers.image.description="OpenShell sandbox runtime based on the openSUSE Tumbleweed Base Container Image. Used for workload containers by the OpenShell Podman driver."
 LABEL org.opencontainers.image.version="%%openshell_version%%"
 LABEL org.opencontainers.image.url="https://www.opensuse.org"
 LABEL org.opencontainers.image.created="%BUILDTIME%"
