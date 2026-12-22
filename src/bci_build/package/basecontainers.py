@@ -35,6 +35,7 @@ def _get_micro_package_list(os_version: OsVersion) -> list[Package]:
             # ca-certificates-mozilla-prebuilt requires /bin/cp, which is otherwise not resolved…
             "coreutils-single" if not os_version.is_sle15 else "coreutils",
         )
+        + (("timezone",) if not os_version.is_sle15 else ())
         + (("patterns-base-fips",) if os_version.is_sl16 else ())
         + os_version.eula_package_names
         + os_version.release_package_names
@@ -373,6 +374,7 @@ def _get_minimal_kwargs(os_version: OsVersion):
         )
     else:
         package_list.append(Package("rpm", pkg_type=PackageType.BOOTSTRAP))
+        package_list.append(Package("timezone", pkg_type=PackageType.BOOTSTRAP))
         package_list.append(Package("coreutils-single", pkg_type=PackageType.BOOTSTRAP))
 
     kwargs = {
