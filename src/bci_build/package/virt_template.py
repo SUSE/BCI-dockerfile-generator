@@ -85,13 +85,10 @@ def _get_virt_template_kwargs(service: str, variant: VirtTemplateVariant) -> dic
                 service_pkg_name, variant.template_ver, use_target=True
             )
             + textwrap.dedent(f"""
-            {DOCKERFILE_RUN} useradd -u {_VIRT_TEMPLATE_UID} --create-home -s /bin/bash virt-template
+            {DOCKERFILE_RUN} useradd --root /target -u {_VIRT_TEMPLATE_UID} --create-home -s /bin/bash virt-template
             """)
         ),
         "custom_end": textwrap.dedent(f"""
-            COPY --from=builder /etc/passwd /etc/passwd
-            COPY --from=builder /etc/group /etc/group
-            COPY --from=builder /home/virt-template /home/virt-template
             # the manifest virt-operator ships starts the container with
             # upstream's distroless path ({_UPSTREAM_BINARY[service]}); keep it valid
             {DOCKERFILE_RUN} ln -s /usr/bin/virt-template-{service} {_UPSTREAM_BINARY[service]}
