@@ -18,6 +18,7 @@
 #!BuildTag: bci/php:%%php_version%%-base-%RELEASE%
 #!BuildTag: bci/php:%%php_version%%-base
 #!BuildTag: bci/php:8-base
+#!BuildTag: bci/php:latest
 #!BcntSyncTag: php8-image
 #!BuildName: bci-php-8-base
 #!BuildVersion: 16.1.8
