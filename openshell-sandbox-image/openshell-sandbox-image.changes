@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 13:32:21 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- description update
+
+-------------------------------------------------------------------
 Mon Dec 21 13:25:37 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - limit openshell containers to the supported archs
