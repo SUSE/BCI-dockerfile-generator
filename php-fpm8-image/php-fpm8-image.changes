@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 14:01:48 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- add latest tag
+
+-------------------------------------------------------------------
 Mon Oct 26 12:33:40 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - set pipefail in case we need it

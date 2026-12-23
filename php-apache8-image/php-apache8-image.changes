@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 14:01:48 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- add latest tag
+
+-------------------------------------------------------------------
 Thu Oct 29 16:00:55 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - fix permission on /var/log/apache2
