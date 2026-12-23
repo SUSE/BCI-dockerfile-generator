@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 14:01:33 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
+
+- remove latest tag (moves to slfo)
+
+-------------------------------------------------------------------
 Mon Oct 26 12:33:49 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - set pipefail in case we need it

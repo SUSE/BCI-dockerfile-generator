@@ -19,7 +19,6 @@
 #!BuildTag: bci/php-fpm:%%php_version%%
 #!BuildTag: bci/php-fpm:8
 #!BuildTag: bci/php-fpm:8-sles15
-#!BuildTag: bci/php-fpm:latest
 #!BuildName: bci-php-fpm-8
 #!BuildVersion: 15.7.8
 #!FilterBaseContainerPkgs
