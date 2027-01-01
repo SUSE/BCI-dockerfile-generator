@@ -91,11 +91,8 @@ XORG_CONTAINERS = [
             parse_version=ParseVersion.MAJOR,
             use_target=True,
         )
-        + "\nRUN useradd -m -u 1000 -g 100 user",
+        + f"\n{DOCKERFILE_RUN} useradd --root /target -m -u 1000 -g 100 user",
         custom_end=textwrap.dedent(f"""
-            COPY --from=builder /etc/passwd /etc/passwd
-            COPY --from=builder /etc/group /etc/group
-            COPY --from=builder /home/user /home/user
             COPY preferences /etc/icewm/preferences
             COPY xinitrc /etc/X11/xinit/xinitrc
             COPY xorg.conf /etc/X11/xorg.conf.d/xorg.conf
@@ -156,13 +153,10 @@ XORG_CLIENT_CONTAINERS = [
         supported_until=KIOSK_SUPPORT_ENDS,
         # TODO add package_version_check and tag_version
         build_stage_custom_end=textwrap.dedent(f"""\
-            {DOCKERFILE_RUN} useradd -m -u 1000 -U user
+            {DOCKERFILE_RUN} useradd --root /target -m -u 1000 -U user
             """),
         custom_end=textwrap.dedent("""
             ENV DISPLAY=":0"
-            COPY --from=builder /etc/passwd /etc/passwd
-            COPY --from=builder /etc/group /etc/group
-            COPY --from=builder /home/user /home/user
         """)
         + (f"{SET_BLKID_SCAN}\n" if os_version.is_sle15 else ""),
     )

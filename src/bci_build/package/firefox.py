@@ -75,15 +75,12 @@ FIREFOX_CONTAINERS = [
         # TODO add package_version_check and tag_version
         # Ensure that the user is created and Firefox has access to its profile directory.
         build_stage_custom_end=textwrap.dedent(f"""\
-            {DOCKERFILE_RUN} useradd -m -u 1000 -U user
-            {DOCKERFILE_RUN} mkdir -p /home/user/.mozilla/firefox
-            {DOCKERFILE_RUN} chown -R user:user /home/user/.mozilla
+            {DOCKERFILE_RUN} useradd --root /target -m -u 1000 -U user
+            {DOCKERFILE_RUN} mkdir -p /target/home/user/.mozilla/firefox
+            {DOCKERFILE_RUN} chroot /target chown -R user:user /home/user/.mozilla
             """),
         custom_end=textwrap.dedent("""
             ENV DISPLAY=":0"
-            COPY --from=builder /etc/passwd /etc/passwd
-            COPY --from=builder /etc/group /etc/group
-            COPY --from=builder /home/user /home/user
         """)
         + (f"{SET_BLKID_SCAN}\n" if os_version.is_sle15 else ""),
     )

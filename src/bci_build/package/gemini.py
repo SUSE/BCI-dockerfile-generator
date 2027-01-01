@@ -54,12 +54,9 @@ GEMINI_CONTAINERS = [
             use_target=True,
         )
         + textwrap.dedent(f"""
-            {DOCKERFILE_RUN} useradd sandbox -m -u 499 && install -d -m 0750 /home/sandbox/tmp
+            {DOCKERFILE_RUN} useradd --root /target sandbox -m -u 499 && install -d -m 0750 -o 499 /target/home/sandbox/tmp
             """),
         custom_end=textwrap.dedent("""
-            COPY --from=builder /etc/passwd /etc/passwd
-            COPY --from=builder /etc/group /etc/group
-            COPY --from=builder /home/sandbox /home/sandbox
             USER sandbox
             WORKDIR /home/sandbox/tmp
             ENV TERM=xterm-256color

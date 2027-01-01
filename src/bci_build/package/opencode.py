@@ -69,7 +69,7 @@ OPENCODE_CONTAINERS = [
             "xz",
         ],
         build_stage_custom_end=textwrap.dedent(f"""\
-            {DOCKERFILE_RUN} useradd -R /target/ -mUK HOME_MODE=0700 -u 1000 sandbox; \\
+            {DOCKERFILE_RUN} useradd --root /target -mUK HOME_MODE=0700 -u 1000 sandbox; \\
                 cp -r /target/usr/etc/skel/. /target/home/sandbox/; \\
                 chroot /target/ chown -R sandbox:sandbox /home/sandbox/; \\
                 chroot /target/ install -dm 0700 -o sandbox -g sandbox /workspace/"""),
