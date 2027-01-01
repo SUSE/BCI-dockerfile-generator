@@ -19,6 +19,7 @@ from bci_build.replacement import Replacement
 # and we give us three weeks of buffer, leading to release date + 6 + 6 + 3
 _RUST_SUPPORT_OVERLAP: datetime.timedelta = datetime.timedelta(weeks=6 + 6 + 3)
 _RUST_SUPPORT_ENDS = {
+    "1.101": datetime.date(2026, 12, 24) + _RUST_SUPPORT_OVERLAP,
     "1.100": datetime.date(2026, 11, 12) + _RUST_SUPPORT_OVERLAP,
     "1.99": datetime.date(2026, 10, 1) + _RUST_SUPPORT_OVERLAP,
     "1.98": datetime.date(2026, 8, 20) + _RUST_SUPPORT_OVERLAP,
@@ -37,7 +38,7 @@ _RUST_VERSIONS: list[str] = ["1.99", "1.100"]
 
 _RUST_SL16_VERSIONS: list[str] = ["1.98", "1.99"]
 
-_RUST_TW_VERSIONS: list[str] = ["1.99", "1.100"]
+_RUST_TW_VERSIONS: list[str] = ["1.100", "1.101"]
 
 
 def _rust_is_stable_version(os_version: OsVersion, rust_version: str) -> bool:
