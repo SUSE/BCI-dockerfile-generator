@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Jan  1 10:56:10 UTC 2027 - SUSE Update Bot <bci-internal@suse.de>
+
+- copyright year bump
+
+-------------------------------------------------------------------
 Wed Dec 16 23:11:20 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - rerender template (package ordering and or naming)
