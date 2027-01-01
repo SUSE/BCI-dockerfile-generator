@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Jan  1 10:55:35 UTC 2027 - SUSE Update Bot <bci-internal@suse.de>
+
+- copyright year bump
+
+-------------------------------------------------------------------
 Wed Dec 16 08:54:31 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - Disable WAL archiving when running the temporary server
