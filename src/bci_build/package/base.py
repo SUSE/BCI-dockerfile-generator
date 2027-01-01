@@ -237,19 +237,12 @@ def _get_base_kwargs(os_version: OsVersion) -> dict:
                     "netcfg",
                     "tar",
                     "timezone",
+                    "openssl-3",
+                    "patterns-base-minimal_base",
                     *os_version.eula_package_names,
                 ]
                 # for run.oci.keep_original_groups=1 (see bsc#1212118)
-                + (
-                    ["user(nobody)"]
-                    if os_version not in (OsVersion.SP4, OsVersion.SP5)
-                    else []
-                )
-                + (
-                    ["openssl-3", "patterns-base-minimal_base"]
-                    if os_version != OsVersion.SP4
-                    else []
-                )
+                + (["user(nobody)"] if os_version not in (OsVersion.SP5,) else [])
                 + (
                     [
                         "sle-module-basesystem-release",
@@ -264,7 +257,7 @@ def _get_base_kwargs(os_version: OsVersion) -> dict:
                     if os_version.is_tumbleweed
                     else ["suse-build-key"]
                 )
-                + (["procps"] if os_version in (OsVersion.SP4, OsVersion.SP5) else [])
+                + (["procps"] if os_version in (OsVersion.SP5,) else [])
             )
         ]
         + [
@@ -308,7 +301,6 @@ def _get_base_kwargs(os_version: OsVersion) -> dict:
 BASE_CONTAINERS = [
     Sles15Image(**_get_base_kwargs(os_ver))
     for os_ver in (
-        OsVersion.SP4,
         OsVersion.SP5,
         OsVersion.SP6,
         OsVersion.SP7,

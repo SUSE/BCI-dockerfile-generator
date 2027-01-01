@@ -31,7 +31,7 @@ KWARGS = BciKwargsBase(
     name="test",
     pretty_name="Test",
     package_name="test-image",
-    os_version=OsVersion.SP4,
+    os_version=OsVersion.SP7,
     package_list=["cat"],
 )
 
