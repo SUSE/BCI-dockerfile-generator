@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Jan  1 10:55:35 UTC 2027 - SUSE Update Bot <bci-internal@suse.de>
+
+- copyright year bump
+
+-------------------------------------------------------------------
 Tue Nov 10 10:26:36 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - use complete nginx version for image tagging
