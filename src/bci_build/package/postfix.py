@@ -20,9 +20,7 @@ for filename in (
     "smtpd_sender_login_maps",
     "virtual_alias_domains",
     "virtual_alias_maps",
-    "virtual_gid_maps",
     "virtual_mailbox_maps",
-    "virtual_uid_maps",
 ):
     if filename.startswith("entrypoint."):
         _POSTFIX_FILES[filename] = (
@@ -98,7 +96,7 @@ POSTFIX_CONTAINERS = [
         custom_end=f"""{DOCKERFILE_RUN} mkdir -p /entrypoint/ldap
 COPY {"entrypoint.sh" if os_version == OsVersion.TUMBLEWEED else "entrypoint.sles.sh"} /entrypoint/entrypoint.sh
 {DOCKERFILE_RUN} chmod +x /entrypoint/entrypoint.sh
-COPY smtpd_sender_login_maps virtual_alias_domains virtual_alias_maps virtual_gid_maps virtual_mailbox_maps virtual_uid_maps /entrypoint/ldap/
+COPY smtpd_sender_login_maps virtual_alias_domains virtual_alias_maps virtual_mailbox_maps /entrypoint/ldap/
 HEALTHCHECK --interval=5s --timeout=10s --start-period=30s --retries=3 \
         CMD postfix status
 """,
