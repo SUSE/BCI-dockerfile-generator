@@ -6,7 +6,8 @@
 ## Description
 
 
-This base container image is configured with FIPS mode enabled by default, but it **does not** include any certified binaries.
+This base container image is configured with FIPS mode enabled by default, but
+it **does not** include any certified binaries.
 
 
 ## Usage
