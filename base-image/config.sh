@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: (c) 2022-2026 SUSE LLC
+# SPDX-FileCopyrightText: (c) 2022-2027 SUSE LLC
 
 set -euo pipefail
 
