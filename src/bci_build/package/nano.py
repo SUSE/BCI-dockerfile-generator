@@ -18,7 +18,7 @@ from bci_build.package import Package
 def _get_nano_package_list(os_version: OsVersion) -> list[Package]:
     return [
         Package(name, pkg_type=PackageType.BOOTSTRAP)
-        for name in ("ca-certificates-mozilla-prebuilt", "coreutils", "timezone")
+        for name in ("ca-certificates-mozilla-prebuilt", "coreutils")
         + os_version.eula_package_names
         + os_version.release_package_names
     ]
