@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Jan  1 11:00:04 UTC 2027 - SUSE Update Bot <bci-internal@suse.de>
+
+- copyright year bump
+
+-------------------------------------------------------------------
 Sat Oct 31 08:25:46 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - avoid printing credentials to the log

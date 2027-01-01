@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Jan  1 11:00:04 UTC 2027 - SUSE Update Bot <bci-internal@suse.de>
+
+- copyright year bump
+
+-------------------------------------------------------------------
 Sun Sep 13 18:18:11 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - First version of the KubeVirt virt-template apiserver 0.2 BCI

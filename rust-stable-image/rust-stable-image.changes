@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Jan  1 11:00:04 UTC 2027 - SUSE Update Bot <bci-internal@suse.de>
+
+- copyright year bump
+
+-------------------------------------------------------------------
 Wed Nov 25 10:33:09 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - rust 1.100 for stable, move 1.99 to oldstable
