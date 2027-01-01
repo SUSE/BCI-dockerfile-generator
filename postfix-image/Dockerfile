@@ -70,7 +70,7 @@ EXPOSE 25/tcp 465/tcp 587/tcp
 RUN set -euo pipefail; mkdir -p /entrypoint/ldap
 COPY entrypoint.sh /entrypoint/entrypoint.sh
 RUN set -euo pipefail; chmod +x /entrypoint/entrypoint.sh
-COPY smtpd_sender_login_maps virtual_alias_domains virtual_alias_maps virtual_gid_maps virtual_mailbox_maps virtual_uid_maps /entrypoint/ldap/
+COPY smtpd_sender_login_maps virtual_alias_domains virtual_alias_maps virtual_mailbox_maps /entrypoint/ldap/
 HEALTHCHECK --interval=5s --timeout=10s --start-period=30s --retries=3         CMD postfix status
 
 VOLUME /var/spool/postfix /var/spool/vmail /etc/pki

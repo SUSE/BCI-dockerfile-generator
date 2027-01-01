@@ -199,41 +199,63 @@ setup_submission() {
     fi
 }
 
-setup_vhosts() {
-    if [ "${USE_LDAP}" -eq "1" ]; then
-	LDAP_BASE_DN=${LDAP_BASE_DN:-"dc=example,dc=org"}
-	LDAP_SERVER_URL=${LDAP_SERVER_URL:-"ldap://localhost"}
-        LDAP_USE_TLS=${LDAP_USE_TLS:-"1"}
-        LDAP_BIND_DN=${LDAP_BIND_DN:-"cn=mailAccountReader,ou=Manager,${LDAP_BASE_DN}"}
-	file_env LDAP_BIND_PASSWORD
-        if [ -z "${LDAP_BIND_PASSWORD}" ]; then
-            echo "LDAP_BIND_PASSWORD is not set"
-            exit 1
-        fi
+# Render the LDAP lookup tables from the templates in /entrypoint/ldap
+setup_ldap_maps() {
+    LDAP_BASE_DN=${LDAP_BASE_DN:-"dc=example,dc=org"}
+    LDAP_SERVER_URL=${LDAP_SERVER_URL:-"ldap://localhost"}
+    LDAP_USE_TLS=${LDAP_USE_TLS:-"1"}
+    LDAP_BIND_DN=${LDAP_BIND_DN:-"cn=mailAccountReader,ou=Manager,${LDAP_BASE_DN}"}
+    file_env LDAP_BIND_PASSWORD
+    if [ -z "${LDAP_BIND_PASSWORD}" ]; then
+	echo "LDAP_BIND_PASSWORD is not set"
+	exit 1
+    fi
 
-	# Adjust LDAP variables
-	mkdir -p /etc/postfix/ldap
-	for map in smtpd_sender_login_maps virtual_alias_domains virtual_alias_maps virtual_gid_maps virtual_mailbox_maps virtual_uid_maps ; do
-	    sed -e "s|@LDAP_BASE_DN@|${LDAP_BASE_DN}|g" \
-		-e "s|@LDAP_SERVER_URL@|${LDAP_SERVER_URL}|g" \
-		-e "s|@LDAP_BIND_DN@|${LDAP_BIND_DN}|g" \
-		-e "s|@LDAP_BIND_PASSWORD@|${LDAP_BIND_PASSWORD}|g" \
-		"/entrypoint/ldap/${map}" > "/etc/postfix/ldap/${map}"
-             if [ "${LDAP_USE_TLS}" = "1" ]; then
-                 sed -i -e 's|^start_tls.*|start_tls = yes|g' "/etc/postfix/ldap/${map}"
-             else
-                 sed -i -e 's|^start_tls.*|start_tls = no|g' "/etc/postfix/ldap/${map}"
-	     fi
-	     if [ -n "${LDAP_TLS_CA_CRT}" ]; then
-		 sed -i -e "s|^#tls_ca_cert_file =.*|tls_ca_cert_file = ${LDAP_TLS_CA_CRT}|g" "/etc/postfix/ldap/${map}"
-	     fi
-	done
-
-	# Don't use VIRUAL_DOMAINS and ldap:virtual_alias_domains at the same time, postfix does
-	# not like this
-	if [ -z "${VIRTUAL_DOMAINS}" ]; then
-	    set_config_value "virtual_alias_domains" "ldap:/etc/postfix/ldap/virtual_alias_domains"
+    mkdir -p /etc/postfix/ldap
+    for map in smtpd_sender_login_maps virtual_alias_domains virtual_alias_maps virtual_mailbox_maps ; do
+	sed -e "s|@LDAP_BASE_DN@|${LDAP_BASE_DN}|g" \
+	    -e "s|@LDAP_SERVER_URL@|${LDAP_SERVER_URL}|g" \
+	    -e "s|@LDAP_BIND_DN@|${LDAP_BIND_DN}|g" \
+	    -e "s|@LDAP_BIND_PASSWORD@|${LDAP_BIND_PASSWORD}|g" \
+	    "/entrypoint/ldap/${map}" > "/etc/postfix/ldap/${map}"
+	if [ "${LDAP_USE_TLS}" = "1" ]; then
+	    sed -i -e 's|^start_tls.*|start_tls = yes|g' "/etc/postfix/ldap/${map}"
+	else
+	    sed -i -e 's|^start_tls.*|start_tls = no|g' "/etc/postfix/ldap/${map}"
 	fi
+	if [ -n "${LDAP_TLS_CA_CRT}" ]; then
+	    sed -i -e "s|^#tls_ca_cert_file =.*|tls_ca_cert_file = ${LDAP_TLS_CA_CRT}|g" "/etc/postfix/ldap/${map}"
+	fi
+    done
+}
+
+# Domains for which we accept mail for virtual mailboxes
+setup_virtual_domains() {
+    set_config_value "virtual_mailbox_domains" "/etc/postfix/vhosts"
+    # Only create vhosts if not provided by admin
+    if [ ! -f /etc/postfix/vhosts ]; then
+	if [ -n "${VIRTUAL_DOMAINS}" ]; then
+	    for d in ${VIRTUAL_DOMAINS}; do
+		echo "$d" >> /etc/postfix/vhosts
+	    done
+	elif [ -n "${SERVER_DOMAIN}" ]; then
+	    echo "${SERVER_DOMAIN}" > /etc/postfix/vhosts
+	else
+	    touch /etc/postfix/vhosts
+	fi
+    fi
+
+    # Don't use VIRTUAL_DOMAINS and ldap:virtual_alias_domains at the
+    # same time, postfix does not like this
+    if [ "${USE_LDAP}" -eq "1" ] && [ -z "${VIRTUAL_DOMAINS}" ]; then
+	set_config_value "virtual_alias_domains" "ldap:/etc/postfix/ldap/virtual_alias_domains"
+    fi
+}
+
+# Virtual users and aliases, either from LDAP or from vmaps/vquota
+setup_virtual_users() {
+    if [ "${USE_LDAP}" -eq "1" ]; then
+	setup_ldap_maps
 	set_config_value "virtual_alias_maps" "ldap:/etc/postfix/ldap/virtual_alias_maps"
 	set_config_value "virtual_mailbox_maps" "ldap:/etc/postfix/ldap/virtual_mailbox_maps"
 	set_config_value "smtpd_sender_login_maps" "ldap:/etc/postfix/ldap/smtpd_sender_login_maps"
@@ -250,58 +272,64 @@ setup_vhosts() {
 		echo "${mail} 0" >> /etc/postfix/vquota
 	    done
 	fi
-	update_db vquota
+	update_db vmaps vquota
+    fi
+}
+
+# Create the vmail user and storage for local virtual(8) delivery
+setup_vmail_storage() {
+    # Create the vmail user with the requested UID, else 5000
+    VMAIL_UID="${VMAIL_UID:-5000}"
+    if [ -x /usr/sbin/adduser ]; then
+	adduser -D -h /var/spool/vmail -g "Virtual Mail User" -u "${VMAIL_UID}" -s /sbin/nologin vmail
+    else
+	useradd -d /var/spool/vmail -U -c "Virtual Mail User" -u "${VMAIL_UID}" vmail
+    fi
+    if [ $? -ne 0 ]; then
+	echo "ERROR: creating of vmail user failed! Aborting."
+	exit 1
     fi
 
-    set_config_value "virtual_mailbox_domains" "/etc/postfix/vhosts"
-    # Only create vhosts if not provided by admin
-    if [ ! -f /etc/postfix/vhosts ]; then
-        if [ -n "${VIRTUAL_DOMAINS}" ]; then
-	    for d in ${VIRTUAL_DOMAINS}; do
-		echo "$d" >> /etc/postfix/vhosts
-	    done
-        elif [ -n "${SERVER_DOMAIN}" ]; then
-	    echo "${SERVER_DOMAIN}" > /etc/postfix/vhosts
-	else
-	    touch /etc/postfix/vhosts
-        fi
+    if [ ! -d /var/spool/vmail ]; then
+	mkdir -p /var/spool/vmail
+	chown vmail:vmail /var/spool/vmail
+	chmod 775 /var/spool/vmail
     fi
-    update_db vmaps
+
+    set_config_value "virtual_mailbox_base" "/var/spool/vmail"
+    set_config_value "virtual_minimum_uid" "1000"
+    set_config_value "virtual_uid_maps" "static:${VMAIL_UID}"
+    set_config_value "virtual_gid_maps" "static:${VMAIL_UID}"
+    # Size of a single maildir file is limited by message_size_limit
+    set_config_value "virtual_mailbox_limit" "0"
+}
+
+# How mails for our domains get delivered: via LMTP or into local
+# virtual mailboxes below /var/spool/vmail
+setup_delivery() {
+    local lmtp_dest
 
     if [ -n "${LMTP}" ]; then
-	# Use LMTP to deliver the mail to the user
+	# Accept "host" or "host:port", default port is 24
+	case "${LMTP}" in
+	    *:*) lmtp_dest="${LMTP}" ;;
+	    *)   lmtp_dest="${LMTP}:24" ;;
+	esac
 
-	set_config_value "virtual_transport" "lmtp:${LMTP}:24"
-    else
-	# Store mails local below /var/spool/vmail
-
-	# Create the vmail user with the requested UID, else 5000
-	VMAIL_UID="${VMAIL_UID:-5000}"
-	if [ -x /usr/sbin/adduser ]; then
-	    adduser -D -h /var/spool/vmail -g "Virtual Mail User" -u "${VMAIL_UID}" -s /sbin/nologin vmail
+	if [ "${VIRTUAL_MBOX}" -eq "1" ]; then
+	    set_config_value "virtual_transport" "lmtp:${lmtp_dest}"
 	else
-            useradd -d /var/spool/vmail -U -c "Virtual Mail User" -u "${VMAIL_UID}" vmail
+	    # Mails for $mydestination are handled by local(8), which
+	    # still expands aliases. Hand everything else over to LMTP,
+	    # including recipients without an account in this container.
+	    set_config_value "mailbox_transport" "lmtp:${lmtp_dest}"
+	    set_config_value "fallback_transport" "lmtp:${lmtp_dest}"
+	    # The users only exist on the LMTP server, so let it decide
+	    # which recipients are valid.
+	    set_config_value "local_recipient_maps" ""
 	fi
-	if [ $? -ne 0 ]; then
-            echo "ERROR: creating of vmail user failed! Aborting."
-            exit 1
-	fi
-
-	if [ ! -d /var/spool/vmail ]; then
-            mkdir -p /var/spool/vmail
-            chown vmail:vmail /var/spool/vmail
-            chmod 775 /var/spool/vmail
-	fi
-
-	set_config_value "virtual_mailbox_base" "/var/spool/vmail"
-	set_config_value "virtual_minimum_uid" "1000"
-	set_config_value "virtual_uid_maps" "static:${VMAIL_UID}"
-	set_config_value "virtual_gid_maps" "static:${VMAIL_UID}"
-	set_config_value "home_mailbox" "Maildir/"
-	# XXX make this configureable and adjust message_size_limit
-	set_config_value "virtual_mailbox_limit" "0"
-	set_config_value "mailbox_size_limit" "0" # "51200000"
-	set_config_value "message_size_limit" "0" # "10240000"
+    elif [ "${VIRTUAL_MBOX}" -eq "1" ]; then
+	setup_vmail_storage
     fi
 }
 
@@ -332,8 +360,10 @@ configure_postfix() {
     # set_config_value "smtp_tls_loglevel" "2"
 
     if [ "${VIRTUAL_MBOX}" -eq "1" ]; then
-        setup_vhosts
+        setup_virtual_domains
+        setup_virtual_users
     fi
+    setup_delivery
     if [ -n "${MESSAGE_SIZE_LIMIT}" ]; then
         set_config_value "message_size_limit" "${MESSAGE_SIZE_LIMIT}"
         # mailbox_size_limit must be 0 (unlimited) or >= message_size_limit,
