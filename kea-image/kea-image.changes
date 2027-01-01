@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Fri Jan  1 11:00:04 UTC 2027 - SUSE Update Bot <bci-internal@suse.de>
+
+- copyright year bump
+
+-------------------------------------------------------------------
 Thu Sep 10 08:35:16 UTC 2026 - SUSE Update Bot <bci-internal@suse.de>
 
 - explicitly install grep to workaround missing dependencies on the post-install script of kea
