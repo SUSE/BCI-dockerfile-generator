@@ -14,8 +14,6 @@ class OsVersion(enum.Enum):
     SP6 = 6
     #: SLE 15 Service Pack 5
     SP5 = 5
-    #: SLE 15 Service Pack 4
-    SP4 = 4
     #: SUSE Linux 16.0
     SL16_0 = "16.0"
     #: SUSE Linux 16.1
@@ -147,7 +145,6 @@ class OsVersion(enum.Enum):
     @property
     def is_sle15(self) -> bool:
         return self.value in (
-            OsVersion.SP4.value,
             OsVersion.SP5.value,
             OsVersion.SP6.value,
             OsVersion.SP7.value,
@@ -239,7 +236,6 @@ class OsVersion(enum.Enum):
 #: Operating system versions that have the label ``com.suse.release-stage`` set
 #: to ``released``.
 RELEASED_OS_VERSIONS: list[OsVersion] = [
-    OsVersion.SP4,
     OsVersion.SP5,
     OsVersion.SP6,
     OsVersion.SP7,
@@ -271,7 +267,7 @@ ALL_BASE_OS_VERSIONS: list[OsVersion] = [
 ]
 
 # List of SPs that are already under LTSS
-ALL_OS_LTSS_VERSIONS: list[OsVersion] = [OsVersion.SP4, OsVersion.SP5, OsVersion.SP6]
+ALL_OS_LTSS_VERSIONS: list[OsVersion] = [OsVersion.SP5, OsVersion.SP6]
 
 # joint set of BASE, NON_BASE and LTSS versions
 ALL_OS_VERSIONS: set[OsVersion] = {
@@ -305,7 +301,6 @@ CAN_BE_SAC_VERSION: list[OsVersion] = [
 
 # End of General Support Dates
 _SUPPORTED_UNTIL_SLE: dict[OsVersion, datetime.date | None] = {
-    OsVersion.SP4: datetime.date(2023, 12, 31),
     OsVersion.SP5: datetime.date(2024, 12, 31),
     OsVersion.SP6: datetime.date(2025, 12, 31),
     OsVersion.SP7: datetime.date(2031, 7, 31),
@@ -317,8 +312,6 @@ _SUPPORTED_UNTIL_SLE: dict[OsVersion, datetime.date | None] = {
 def get_supported_until_ltss(os_version: OsVersion) -> datetime.date | None:
     """Returns the end of LTSS for images under LTSS, otherwise end of general support if known"""
     match os_version:
-        case OsVersion.SP4:
-            return datetime.date(2026, 12, 31)
         case OsVersion.SP5:
             return datetime.date(2027, 12, 31)
         case OsVersion.SP6:

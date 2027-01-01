@@ -29,9 +29,6 @@ _NODEJS_SUPPORT_ENDS = {
     # ... upstream is 2024/4/30 but SUSE ends earlier with SP5
     # see https://confluence.suse.com/display/SLE/Node.js
     18: _SUPPORTED_UNTIL_SLE[OsVersion.SP5],
-    # upstream 2023/9/11 but SUSE extends end of general support SP4
-    # see https://confluence.suse.com/display/SLE/Node.js
-    16: _SUPPORTED_UNTIL_SLE[OsVersion.SP4],
 }
 
 

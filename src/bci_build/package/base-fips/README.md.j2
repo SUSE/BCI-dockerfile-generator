@@ -11,24 +11,7 @@
 
 ## Description
 
-{% if image.build_version | string == "15.4.0" %}
-This SUSE Linux Enterprise 15 SP4 LTSS-based container image includes the
-OpenSSL and libgcrypt modules that have been interim validated to FIPS 140-3.
-
-The [FIPS 140-3 certified OpenSSL module](https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4725.pdf)
-is a cryptographic module that provides a FIPS 140-3 compliant cryptographic
-library. The module is designed to provide the same functionality as the
-standard OpenSSL library, with additional security features to meet the FIPS
-140-3 requirements. [An interim validation has been issued](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4725)
-by NIST.
-
-Similarly, the [FIPS 140-3 certified libgcrypt module](https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4722.pdf)
-is designed to provide the same functionality as the standard libgcrypt
-library, with additional security features enforced to meet the FIPS 140-3
-requirements. [An interim validation has been issued](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4722)
-by NIST.
-
-{% elif image.build_version | string == "15.6.0" %}
+{% if image.build_version | string == "15.6.0" %}
 This SUSE Linux Enterprise 15 SP6 LTSS-based container image includes the
 OpenSSL FIPS provider and libgcrypt modules that have been interim validated to FIPS 140-3.
 
@@ -41,7 +24,8 @@ Similarly, the libgcrypt module is designed to provide the same functionality as
 library, with additional security features enforced to meet the FIPS 140-3
 requirements. This library is currently pending validation by NIST.
 {% else %}
-This base container image is configured with FIPS mode enabled by default, but it **does not** include any certified binaries.
+This base container image is configured with FIPS mode enabled by default, but
+it **does not** include any certified binaries.
 {% endif %}
 
 ## Usage

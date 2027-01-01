@@ -1469,7 +1469,6 @@ class OsContainer(BaseContainerImage):
 
         # use the more standard VERSION-RELEASE scheme we use everywhere else for new containers
         if self.os_version.is_ltss or self.os_version not in (
-            OsVersion.SP4,
             OsVersion.SP5,
             OsVersion.SP6,
         ):

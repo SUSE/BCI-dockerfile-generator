@@ -145,7 +145,7 @@ _OBS_PROJECTS: dict[OsVersion, str] = {
     OsVersion.SL16_1: "SUSE:SLFO:1.3",
     OsVersion.SL16_2: "SUSE:SLFO:Main",
     OsVersion.TUMBLEWEED: "openSUSE:Factory",
-} | {OsVersion(ver): f"SUSE:SLE-15-SP{ver}:Update" for ver in range(4, 8)}
+} | {OsVersion(ver): f"SUSE:SLE-15-SP{ver}:Update" for ver in range(5, 8)}
 
 
 def format_version(package_version: str, version_format: ParseVersion) -> str:

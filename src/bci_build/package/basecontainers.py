@@ -135,16 +135,6 @@ INIT_CONTAINERS = [
 
 _FIPS_ASSET_BASEURL = "https://api.opensuse.org/public/build/"
 
-# https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp3992.pdf
-# https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp4725.pdf
-_FIPS_15_SP4_BINARIES: list[str] = [
-    f"SUSE:SLE-15-SP4:Update/pool/x86_64/openssl-1_1.28168/{name}-1.1.1l-150400.7.28.1.x86_64.rpm"
-    for name in ("openssl-1_1", "libopenssl1_1", "libopenssl1_1-hmac")
-] + [
-    f"SUSE:SLE-15-SP4:Update/pool/x86_64/libgcrypt.28151/{name}-1.9.4-150400.6.8.1.x86_64.rpm"
-    for name in ("libgcrypt20", "libgcrypt20-hmac")
-]
-
 # https://csrc.nist.gov/CSRC/media/projects/cryptographic-module-validation-program/documents/security-policies/140sp5096.pdf
 _FIPS_15_SP6_BINARIES: list[str] = [
     f"SUSE:SLE-15-SP6:Update/pool/x86_64/openssl-3.35141/{name}-3.1.4-150600.5.15.1.x86_64.rpm"
@@ -212,8 +202,6 @@ def _get_fips_base_custom_end(os_version: OsVersion) -> str:
     )
 
     match os_version:
-        case OsVersion.SP4:
-            bins = _FIPS_15_SP4_BINARIES
         case OsVersion.SP6:
             bins = _FIPS_15_SP6_BINARIES
 
@@ -253,7 +241,7 @@ def _get_fips_pretty_name(os_version: OsVersion) -> str:
     """Return a pretty name for FIPS enforcing containers."""
 
     if os_version.is_ltss:
-        if os_version in (OsVersion.SP4, OsVersion.SP6):
+        if os_version in (OsVersion.SP6,):
             return f"{os_version.pretty_os_version_no_dash} FIPS-140-3"
 
     if os_version.is_sle15 or os_version.is_sl16 or os_version.is_tumbleweed:
@@ -274,7 +262,6 @@ def _get_fips_base_kwargs(os_version: OsVersion) -> dict:
             # preserve backwards compatibility on already released distributions
             os_version
             not in (
-                OsVersion.SP4,
                 OsVersion.SP5,
                 OsVersion.SP6,
                 OsVersion.TUMBLEWEED,
@@ -498,8 +485,6 @@ for os_version in set(ALL_BASE_OS_VERSIONS) - {OsVersion.TUMBLEWEED}:
                     "rpm-build",
                     *os_version.release_package_names,
                 ]
-                # tar is not in bci-base in 15.4, but we need it to unpack tarballs
-                + (["tar"] if os_version == OsVersion.SP4 else [])
                 + (["kernel-syms"] if os_version.is_sle15 else [])
                 + (["suse-module-tools-scriptlets"] if os_version.is_sl16 else [])
             ),
